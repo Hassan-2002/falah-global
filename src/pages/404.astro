@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="404: This page could not be found." description="This page could not be found.">
+  <section class="wrap box">
+    <h1 class="d1">This page could not be found.</h1>
+    <div class="actions">
+      <a class="btn" href="/">Home</a>
+      <a class="btn btn-ghost" href="/contact">Contact Us</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .box {
+    padding-block: clamp(72px, 12vw, 160px) clamp(96px, 14vw, 180px);
+  }
+  .actions {
+    margin-top: 36px;
+  }
+</style>

@@ -1,0 +1,601 @@
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/hanken-grotesk/wght.css';
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+}
+
+:root {
+  --ink: #0c1b15;
+  --ink-2: #46574f;
+  --line: #dde4df;
+  --line-strong: #b9c5be;
+  --paper: #ffffff;
+  --mist: #eff4f1;
+  --green: #0e8136;
+  --green-press: #0b6b2d;
+  --glow: #4ee38f;
+  --deep: #06150f;
+  --deep-2: #0c2419;
+  --deep-line: rgb(255 255 255 / 0.16);
+  --on-deep: #f3f8f5;
+  --on-deep-2: #b5c7bd;
+
+  --display: 'Archivo Variable', 'Arial Narrow', system-ui, sans-serif;
+  --sans: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --gutter: clamp(20px, 5vw, 72px);
+  --section: clamp(52px, 6.4vw, 96px);
+  --header: 64px;
+  --radius: 18px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header) + 48px);
+  scrollbar-color: var(--line-strong) var(--paper);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+  caret-color: var(--green);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+}
+
+main {
+  padding-top: var(--header);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--glow);
+  color: var(--deep);
+}
+
+img,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.on-deep :focus-visible,
+.over-photo :focus-visible {
+  outline-color: var(--glow);
+}
+
+.wrap {
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+[data-tab-panel] {
+  scroll-margin-top: 16px;
+}
+
+.on-deep {
+  background: var(--deep);
+  color: var(--on-deep);
+}
+
+.on-mist {
+  background: var(--mist);
+}
+
+.d1,
+.d2,
+.d3 {
+  font-family: var(--display);
+  font-stretch: 100%;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.d1 {
+  font-size: clamp(2.5rem, 4.6vw, 4.5rem);
+  font-weight: 560;
+  line-height: 1.08;
+}
+
+.d2 {
+  font-size: clamp(2rem, 3.3vw, 3.25rem);
+  font-weight: 560;
+  line-height: 1.14;
+}
+
+.d3 {
+  font-size: clamp(1.375rem, 1.8vw, 1.75rem);
+  font-weight: 580;
+  line-height: 1.26;
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  font-size: clamp(1.1875rem, 1.55vw, 1.375rem);
+  line-height: 1.5;
+  font-weight: 440;
+  text-wrap: pretty;
+}
+
+.accent {
+  color: var(--green);
+}
+
+.on-deep .accent,
+.over-photo .accent {
+  color: var(--glow);
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+.on-deep .muted {
+  color: var(--on-deep-2);
+}
+
+.prose {
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+.prose > * + * {
+  margin-top: 1.1em;
+}
+
+/* Buttons: a fill wipes across on hover and the arrow travels with it. */
+.btn {
+  --fill: var(--deep);
+  --fill-text: #fff;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 22px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 980px;
+  background: var(--green);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 560;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 200ms ease, border-color 200ms ease, transform 140ms var(--ease-out);
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--fill);
+  transform: translateX(-101%);
+  transition: transform 520ms var(--ease-out);
+}
+
+.btn::after {
+  content: '';
+  width: 14px;
+  height: 14px;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M3 12h17m-7-7 7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M3 12h17m-7-7 7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 320ms var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-ghost {
+  --fill: var(--ink);
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.btn-light {
+  --fill: var(--glow);
+  --fill-text: var(--deep);
+  background: #fff;
+  color: var(--deep);
+}
+
+.btn-ghost-light {
+  --fill: #fff;
+  --fill-text: var(--deep);
+  background: transparent;
+  border-color: rgb(255 255 255 / 0.6);
+  color: #fff;
+}
+
+.over-photo .btn:not(.btn-light, .btn-ghost-light),
+.on-deep .btn:not(.btn-light, .btn-ghost-light) {
+  --fill: #fff;
+  --fill-text: var(--deep);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    color: var(--fill-text);
+    border-color: transparent;
+  }
+  .btn:hover::before {
+    transform: none;
+  }
+  .btn:hover::after {
+    transform: translateX(5px);
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.text-link {
+  color: var(--green);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  transition: text-decoration-color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .text-link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+.arrow {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  transition: transform 320ms var(--ease-out);
+}
+
+/* Image that drifts against the scroll. Parent sets the shape. */
+.drift {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--deep-2);
+}
+
+.drift > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.reveal {
+  transition: opacity 560ms ease, transform 640ms var(--ease-out);
+}
+
+.reveal.pre {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+/* Two-part layout: heading column and content column. */
+.split {
+  display: grid;
+  gap: 32px var(--gutter);
+}
+
+@media (min-width: 960px) {
+  .split {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+  .split-sticky {
+    position: sticky;
+    top: calc(var(--header) + 96px);
+    align-self: start;
+  }
+}
+
+.rows {
+  border-top: 1px solid var(--line);
+}
+
+.rows > * {
+  border-bottom: 1px solid var(--line);
+}
+
+.on-deep .rows,
+.on-deep .rows > * {
+  border-color: var(--deep-line);
+}
+
+.on-mist .rows,
+.on-mist .rows > * {
+  border-color: var(--line-strong);
+}
+
+.row {
+  display: grid;
+  gap: 8px var(--gutter);
+  padding-block: clamp(22px, 2.4vw, 34px);
+}
+
+@media (min-width: 760px) {
+  .row {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+.row h3,
+.row h4,
+.row dt {
+  font-family: var(--display);
+  font-stretch: 100%;
+  font-size: clamp(1.1875rem, 1.45vw, 1.3125rem);
+  font-weight: 580;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.row p,
+.row li,
+.row dd {
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.on-deep .row p,
+.on-deep .row li,
+.on-deep .row dd {
+  color: var(--on-deep-2);
+}
+
+.bullets li + li {
+  margin-top: 10px;
+}
+
+/* Forms */
+.form {
+  display: grid;
+  gap: 22px var(--gutter);
+}
+
+@media (min-width: 640px) {
+  .form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .form .full {
+    grid-column: 1 / -1;
+  }
+}
+
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.field .req {
+  color: var(--green);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.field textarea {
+  min-height: 168px;
+  resize: vertical;
+}
+
+.field select {
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%230c1b15' stroke-width='1.5'%3E%3Cpath d='m3.5 6 4.5 4.5L12.5 6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 1px var(--green);
+}
+
+.field input:user-invalid,
+.field select:user-invalid,
+.field textarea:user-invalid {
+  border-color: #b3261e;
+}
+
+.field input[type='file'] {
+  padding: 13px 14px;
+  cursor: pointer;
+}
+
+.field input[type='file']::file-selector-button {
+  margin-right: 14px;
+  padding: 4px 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--mist);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.field small {
+  display: block;
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: 16px;
+}
+
+.hp {
+  position: absolute;
+  left: -9999px;
+}
+
+.form-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+.form-status {
+  flex: 1 1 280px;
+  font-size: 16px;
+}
+
+.form-status[data-state='ok'] {
+  color: var(--green-press);
+}
+
+.form-status[data-state='error'] {
+  color: #b3261e;
+}
+
+.btn[aria-busy='true'] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+/* Load-in moments use CSS so they run before the script arrives. */
+.anim-line {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.16em;
+}
+
+.anim-line > span {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim-line > span {
+    animation: line-up 1100ms var(--ease-out) backwards;
+    animation-delay: calc(var(--i, 0) * 90ms + 120ms);
+  }
+  .anim-fade {
+    animation: fade-up 900ms var(--ease-out) 520ms backwards;
+  }
+}
+
+@keyframes line-up {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-property: color, background-color, border-color, opacity !important;
+  }
+}

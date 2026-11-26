@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://falah-global.com/sitemap-index.xml

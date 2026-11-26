@@ -1,0 +1,324 @@
+---
+import { Image } from 'astro:assets';
+import logoInk from '../assets/brand/logo-ink.png';
+import logoWhite from '../assets/brand/logo-white.png';
+import { aboutLinks, sectorLinks, serviceLinks } from '../lib/site';
+
+const menus = [
+  { label: 'About Us', href: '/about', links: aboutLinks, wide: false },
+  { label: 'Sectors', href: '/sectors', all: 'All Sectors', links: sectorLinks, wide: true },
+  { label: 'Services', href: '/services', all: 'All Services', links: serviceLinks, wide: false },
+];
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<header class="header">
+  <div class="wrap bar">
+    <a href="/" class="brand" aria-label="FALAH Global Co. home">
+      <Image src={logoInk} alt="" height={34} widths={[90, 180]} sizes="85px" loading="eager" />
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a href="/" aria-current={path === '/' || path === '/index' ? 'page' : undefined}>Home</a>
+      {
+        menus.map((menu) => (
+          <div class="has-menu">
+            <a href={menu.href} aria-current={isCurrent(menu.href) ? 'page' : undefined}>
+              {menu.label}
+              <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <path d="m2 4.2 4 4 4-4" />
+              </svg>
+            </a>
+            <div class:list={['panel', { wide: menu.wide }]}>
+              {menu.all && <a class="panel-all" href={menu.href}>{menu.all}</a>}
+              <ul>
+                {menu.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+              </ul>
+            </div>
+          </div>
+        ))
+      }
+      <a href="/careers" aria-current={isCurrent('/careers') ? 'page' : undefined}>Careers</a>
+      <a href="/contact" class="btn nav-cta">Contact</a>
+    </nav>
+
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-haspopup="dialog" data-menu-open>
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M3 8h18M3 16h18" />
+      </svg>
+    </button>
+  </div>
+
+  <dialog class="sheet" aria-label="Menu" data-menu>
+    <div class="sheet-top">
+      <a href="/" aria-label="FALAH Global Co. home"><Image src={logoWhite} alt="" height={32} widths={[80, 160]} sizes="80px" /></a>
+      <button class="menu-btn" type="button" aria-label="Close menu" data-menu-close>
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="m5 5 14 14M19 5 5 19" />
+        </svg>
+      </button>
+    </div>
+    <nav aria-label="Mobile" class="sheet-nav">
+      <a class="sheet-link" href="/">Home</a>
+      {
+        menus.map((menu) => (
+          <details name="mobile-nav">
+            <summary class="sheet-link">
+              {menu.label}
+              <svg viewBox="0 0 12 12" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                <path d="m2 4.2 4 4 4-4" />
+              </svg>
+            </summary>
+            <ul>
+              <li><a href={menu.href}>{menu.all ?? 'About Us'}</a></li>
+              {menu.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+            </ul>
+          </details>
+        ))
+      }
+      <a class="sheet-link" href="/careers">Careers</a>
+      <a class="sheet-link" href="/contact">Contact</a>
+    </nav>
+  </dialog>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    color: var(--ink);
+    background: rgb(255 255 255 / 0.78);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    box-shadow: 0 1px 0 rgb(12 27 21 / 0.07);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .header {
+      background: #fff;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header);
+  }
+  .brand {
+    display: block;
+  }
+  .brand :global(img) {
+    width: auto;
+    height: 34px;
+  }
+  .nav {
+    display: none;
+    align-items: center;
+    gap: clamp(20px, 2.2vw, 32px);
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .nav > a:not(.btn),
+  .has-menu > a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: var(--header);
+  }
+  .nav > a:not(.btn)::after,
+  .has-menu > a::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: var(--green);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 360ms var(--ease-out);
+  }
+  .nav [aria-current='page']::after,
+  .has-menu:hover > a::after {
+    transform: none;
+  }
+  .nav-cta {
+    min-height: 36px;
+    padding-inline: 18px;
+    font-size: 16px;
+  }
+  .nav-cta::after {
+    display: none;
+  }
+  .has-menu {
+    position: relative;
+  }
+  .has-menu svg {
+    opacity: 0.7;
+    transition: transform 200ms var(--ease-out);
+  }
+  .panel {
+    position: absolute;
+    top: 100%;
+    left: -24px;
+    min-width: 330px;
+    padding: 14px 8px 12px;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-top: 0;
+    box-shadow: 0 28px 48px -20px rgb(6 21 15 / 0.32);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transform-origin: top left;
+    transition: opacity 120ms ease, transform 120ms ease, visibility 0s linear 120ms;
+  }
+  .panel.wide {
+    min-width: 590px;
+  }
+  .panel.wide ul {
+    columns: 2;
+    column-gap: 0;
+  }
+  .panel li {
+    break-inside: avoid;
+  }
+  .panel a {
+    display: block;
+    padding: 9px 16px;
+    font-weight: 480;
+    line-height: 1.3;
+    transition: color 140ms ease, background-color 140ms ease;
+  }
+  .panel-all {
+    margin-bottom: 6px;
+    color: var(--green);
+    font-weight: 640 !important;
+  }
+  .has-menu:hover .panel,
+  .has-menu:focus-within .panel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 180ms ease, transform 220ms var(--ease-out), visibility 0s;
+  }
+  .has-menu:hover svg,
+  .has-menu:focus-within svg {
+    transform: rotate(180deg);
+  }
+  .has-menu.dismissed .panel {
+    opacity: 0;
+    visibility: hidden;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .nav > a:not(.btn):hover::after {
+      transform: none;
+    }
+    .panel a:hover {
+      background: var(--mist);
+      color: var(--green);
+    }
+  }
+  .menu-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-right: -11px;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  @media (min-width: 1120px) {
+    .nav {
+      display: flex;
+    }
+    .bar > .menu-btn {
+      display: none;
+    }
+  }
+  .sheet {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 0 20px 32px;
+    border: 0;
+    background: var(--deep);
+    color: var(--on-deep);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 420ms var(--ease-out), display 420ms allow-discrete, overlay 420ms allow-discrete;
+  }
+  .sheet[open] {
+    clip-path: inset(0);
+  }
+  @starting-style {
+    .sheet[open] {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+  .sheet-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header);
+  }
+  .sheet-top :global(img) {
+    width: auto;
+    height: 32px;
+  }
+  .sheet-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--deep-line);
+    font-family: var(--display);
+    font-size: 1.25rem;
+    font-weight: 560;
+    font-stretch: 100%;
+    letter-spacing: -0.02em;
+    cursor: pointer;
+    list-style: none;
+  }
+  .sheet-link::-webkit-details-marker {
+    display: none;
+  }
+  details[open] summary svg {
+    transform: rotate(180deg);
+  }
+  details ul {
+    padding-block: 10px 14px;
+    border-bottom: 1px solid var(--deep-line);
+  }
+  details li a {
+    display: block;
+    padding: 9px 0;
+    color: var(--on-deep-2);
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-menu]');
+  document.querySelector('[data-menu-open]')?.addEventListener('click', () => dialog?.showModal());
+  document.querySelector('[data-menu-close]')?.addEventListener('click', () => dialog?.close());
+  dialog?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => dialog.close()));
+
+  document.querySelectorAll<HTMLElement>('.has-menu').forEach((menu) => {
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') menu.classList.add('dismissed');
+    });
+    const reset = () => menu.classList.remove('dismissed');
+    menu.addEventListener('pointerleave', reset);
+    menu.addEventListener('focusout', reset);
+  });
+</script>

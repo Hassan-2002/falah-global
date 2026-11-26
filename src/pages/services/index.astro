@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import PageHero from '../../components/PageHero.astro';
+import Tabbed from '../../components/Tabbed.astro';
+import { meta, photo, servicePhoto, services } from '../../lib/site';
+
+const links = services.map((service) => ({ label: service.title, href: `#${service.slug}` }));
+---
+
+<Base title={meta.services.title} description={meta.services.desc}>
+  <PageHero title="Our Services" tagline="Comprehensive capabilities across the complete project lifecycle" image={93} alt="Site engineers reading drawings beside a steel structure at sunset" />
+
+  <Tabbed label="Services" links={links} layout="side" numbered>
+    {
+      services.map((service) => (
+        <article id={service.slug} data-tab-panel>
+          <figure class="drift banner">
+            <Image src={photo(servicePhoto[service.slug].n)} alt={servicePhoto[service.slug].alt} widths={[768, 1280, 1920]} sizes="(min-width: 1000px) 62vw, 100vw" />
+          </figure>
+          <h2 class="d2"><a href={`/services/${service.slug}`}>{service.title}</a></h2>
+          <p class="lede tag accent">{service.tagline}</p>
+          <p class="muted desc">{service.desc}</p>
+          <h3>Key Capabilities</h3>
+          <ul class="caps">
+            {service.capabilities.map((capability) => <li>{capability}</li>)}
+          </ul>
+          <a class="btn more" href={`/services/${service.slug}`} aria-label={`Explore Service: ${service.title}`}>Explore Service</a>
+        </article>
+      ))
+    }
+  </Tabbed>
+
+  <Cta
+    title="Ready to Start Your Project?"
+    body="Contact us today to discuss how our integrated solutions can deliver value for your next project."
+    primary={{ label: 'Contact Us', href: '/contact' }}
+    secondary={{ label: 'Partner Now', href: '/contact' }}
+    image={86}
+  />
+</Base>
+
+<style>
+  .banner {
+    aspect-ratio: 21 / 9;
+    min-height: 200px;
+    margin-bottom: 22px;
+  }
+  .tag {
+    margin-block: 8px 8px;
+  }
+  .desc {
+    max-width: 62ch;
+  }
+  h3 {
+    margin-block: 22px 8px;
+    font-size: 16px;
+    font-weight: 620;
+  }
+  .caps {
+    display: grid;
+    gap: 0 28px;
+    border-top: 1px solid var(--line);
+  }
+  .caps li {
+    padding-block: 10px;
+    border-bottom: 1px solid var(--line);
+    font-size: 16px;
+  }
+  .more {
+    margin-top: 22px;
+  }
+  @media (min-width: 640px) {
+    .caps {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

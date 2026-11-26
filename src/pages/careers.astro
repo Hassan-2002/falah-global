@@ -1,0 +1,151 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import FormScript from '../components/FormScript.astro';
+import PageHero from '../components/PageHero.astro';
+import { contact, meta } from '../lib/site';
+
+const reasons = ['Competitive compensation packages', 'Professional development opportunities', 'Diverse project portfolio', 'Collaborative work environment', 'Career advancement pathways'];
+const positions = ['Project Manager', 'Civil Engineer', 'Mechanical Engineer', 'Electrical Engineer', 'Procurement Specialist', 'Quality Control Inspector', 'Safety Officer', 'Construction Supervisor', 'Design Engineer', 'Other'];
+const experience = ['Entry Level (0-2 years)', 'Mid Level (3-5 years)', 'Senior Level (6-10 years)', 'Expert Level (10+ years)'];
+const sectors = ['Energy & Power', 'Water & Environmental', 'Infrastructure & Transportation', 'Industrial & Manufacturing', 'Buildings & Real Estate', 'Marine & Offshore', 'Mining & Metals', 'Hydrogen & Energy Transition', 'Maintenance & Upgradation Projects', 'Special & Strategic Projects', 'Other'];
+const services = ['Project & Program Management', 'Engineering & Design Services', 'Procurement & Contract Management', 'Construction Services', 'Testing & Inspection Services', 'Digital Transformation', 'Medical Equipment Solutions'];
+
+const selects = [
+  { id: 'position', label: 'Position Applied For', prompt: 'Select a position', options: positions },
+  { id: 'experience', label: 'Experience Level', prompt: 'Select experience level', options: experience },
+  { id: 'sector', label: 'Sector of Interest', prompt: 'Select a sector', options: sectors },
+  { id: 'coreService', label: 'Service Area of Expertise', prompt: 'Select a service', options: services },
+];
+---
+
+<Base title={meta.careers.title} description={meta.careers.desc}>
+  <PageHero title="Careers" tagline="Join our team and build your career with Falah Global" image={84} alt="Technicians working on plant pipework" />
+
+  <section class="wrap layout">
+    <div class="side">
+      <h2 class="d3">Why Join Us?</h2>
+      <p class="muted intro">
+        At Falah Global, we are committed to excellence in every project we undertake. Join a team that values innovation,
+        integrity, and professional growth.
+      </p>
+      <ul class="rows reasons">
+        {reasons.map((reason) => <li>{reason}</li>)}
+      </ul>
+
+      <h2 class="d3 hr">Contact HR</h2>
+      <div class="rows">
+        <div class="item"><h3>Email</h3><a class="text-link" href={`mailto:${contact.careers}`}>{contact.careers}</a></div>
+        <div class="item"><h3>Phone</h3><a class="text-link" href={contact.phoneHref}>{contact.phone}</a></div>
+        <div class="item">
+          <h3>Location</h3>
+          <address>{contact.addressLines.map((line) => <span>{line}</span>)}</address>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="d2 form-title">Submit Your Application</h2>
+      <form class="form" data-api="/api/careers" data-fallback={contact.careers} enctype="multipart/form-data">
+        <div class="field full"><label for="a-name">Full Name <span class="req">*</span></label><input id="a-name" name="name" autocomplete="name" required maxlength="200" /></div>
+        <div class="field"><label for="a-email">Email Address <span class="req">*</span></label><input id="a-email" name="email" type="email" autocomplete="email" required maxlength="200" /></div>
+        <div class="field"><label for="a-phone">Phone Number <span class="req">*</span></label><input id="a-phone" name="phone" type="tel" autocomplete="tel" required maxlength="60" /></div>
+        {
+          selects.map((select) => (
+            <div class="field">
+              <label for={`a-${select.id}`}>{select.label} <span class="req">*</span></label>
+              <select id={`a-${select.id}`} name={select.id} required>
+                <option value="">{select.prompt}</option>
+                {select.options.map((option) => <option>{option}</option>)}
+              </select>
+            </div>
+          ))
+        }
+        <div class="field full">
+          <label for="a-resume">Resume / CV <span class="req">*</span></label>
+          <input id="a-resume" name="resume" type="file" accept=".pdf,.doc,.docx" required aria-describedby="a-resume-help" />
+          <small id="a-resume-help">Accepted formats: PDF, DOC, DOCX (Max 5MB)</small>
+        </div>
+        <div class="field full"><label for="a-cover">Cover Letter</label><textarea id="a-cover" name="coverLetter" maxlength="8000"></textarea></div>
+        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+        <div class="form-foot full">
+          <button class="btn" type="submit">Submit Application</button>
+          <p class="form-status" data-status role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section on-deep">
+    <div class="wrap split">
+      <h2 class="d3">Equal Opportunity Employer</h2>
+      <div class="prose muted">
+        <p>
+          Falah Global is an equal opportunity employer. We celebrate diversity and are committed to creating an inclusive
+          environment for all employees. All qualified applicants will receive consideration for employment without regard
+          to race, color, religion, gender, gender identity or expression, sexual orientation, national origin, genetics,
+          disability, age, or veteran status.
+        </p>
+        <p>We thank all applicants for their interest. Only those selected for an interview will be contacted.</p>
+      </div>
+    </div>
+  </section>
+
+  <Cta
+    title="Ready to Start Your Next Project?"
+    body="Partner with FALAH GLOBAL CO.… Let's build something exceptional together"
+    primary={{ label: 'Contact Us', href: '/contact' }}
+    secondary={{ label: 'Explore More', href: '/about' }}
+    image={93}
+  />
+  <FormScript />
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    gap: 56px var(--gutter);
+    padding-block: var(--section);
+  }
+  .intro {
+    margin-top: 14px;
+    max-width: 52ch;
+  }
+  .reasons {
+    margin-top: 22px;
+  }
+  .reasons li {
+    padding-block: 13px;
+  }
+  .hr {
+    margin-block: 48px 20px;
+  }
+  .item {
+    padding-block: 18px;
+  }
+  .item h3 {
+    margin-bottom: 4px;
+    font-size: 16px;
+    font-weight: 640;
+  }
+  .item a,
+  address span {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+  .item a {
+    width: fit-content;
+  }
+  address {
+    font-style: normal;
+    color: var(--ink-2);
+  }
+  .form-title {
+    margin-bottom: 32px;
+  }
+  @media (min-width: 1020px) {
+    .layout {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+  }
+</style>

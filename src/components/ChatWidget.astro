@@ -1,0 +1,676 @@
+---
+const starters = ['What does Falah Global do?', 'Which sectors do you work in?', 'I have a project in mind'];
+---
+
+<div class="chat" data-chat>
+  <button class="chat-launch" type="button" aria-haspopup="dialog" data-chat-launch>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <path d="M4 5.5h16v11H10l-4 3.5v-3.5H4z" stroke-linejoin="round"></path>
+    </svg>
+    <span>Ask a question</span>
+  </button>
+
+  <dialog class="chat-panel" aria-labelledby="chat-title" data-chat-panel>
+    <header class="chat-head">
+      <h2 id="chat-title">Falah Global assistant</h2>
+      <button class="chat-text-btn" type="button" data-chat-reset hidden>New chat</button>
+      <button class="chat-close" type="button" aria-label="Close chat" data-chat-close>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </header>
+
+    <div class="chat-log" tabindex="0" aria-label="Conversation" data-chat-log>
+      <div class="chat-intro" data-chat-intro>
+        <p>Ask about the company’s services, sectors or how to get in touch.</p>
+        <div class="chat-starters">
+          {starters.map((text) => <button type="button" data-chat-starter>{text}</button>)}
+        </div>
+      </div>
+      <div data-chat-turns></div>
+    </div>
+
+    <p class="chat-alert" role="alert" data-chat-alert hidden></p>
+    <p class="chat-vh" role="status" data-chat-status></p>
+
+    <form class="chat-form" data-chat-form>
+      <textarea
+        rows="1"
+        maxlength="1000"
+        dir="auto"
+        placeholder="Type your question"
+        aria-label="Your question"
+        data-chat-input></textarea>
+      <button class="chat-send" type="submit" aria-label="Send">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 20V5m-6.5 6.5L12 5l6.5 6.5"></path>
+        </svg>
+      </button>
+    </form>
+    <p class="chat-limit" data-chat-limit hidden>
+      This chat has reached its limit. Please <a class="text-link" href="/contact">contact the team</a> or start a new chat.
+    </p>
+    <p class="chat-note">AI assistant. It can make mistakes, so confirm important details with the team. Please don’t share personal details here.</p>
+  </dialog>
+</div>
+
+<script>
+  interface Turn {
+    role: 'user' | 'assistant';
+    content: string;
+  }
+  type ChatEvent = { type: 'text' | 'replace'; text: string } | { type: 'done' } | { type: 'error'; message: string };
+
+  const STORE = 'falah-chat-v1';
+  const MAX_VISITOR_MESSAGES = 10; // Matches MAX_MESSAGES in worker/chat.ts.
+  const SAFE_PATH = /^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*)?(?:#[a-z0-9-]+)?$/;
+  const FALLBACK_ERROR = 'The assistant is unavailable just now. Please email contact@falah-global.com.';
+
+  const root = document.querySelector<HTMLElement>('[data-chat]')!;
+  const pick = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-chat-${name}]`)!;
+  const launch = pick<HTMLButtonElement>('launch');
+  const panel = pick<HTMLDialogElement>('panel');
+  const log = pick('log');
+  const intro = pick('intro');
+  const list = pick('turns');
+  const alertBox = pick('alert');
+  const status = pick('status');
+  const form = pick<HTMLFormElement>('form');
+  const input = pick<HTMLTextAreaElement>('input');
+  const reset = pick<HTMLButtonElement>('reset');
+  const limitNote = pick('limit');
+  const sendButton = form.querySelector<HTMLButtonElement>('button')!;
+
+  let turns: Turn[] = [];
+  let busy = false;
+
+  /** Stored only for this tab, so the chat survives following a link in a reply. */
+  function save(open = panel.open) {
+    try {
+      sessionStorage.setItem(STORE, JSON.stringify({ turns, open }));
+    } catch {
+      // Private browsing can block storage. The chat still works on this page.
+    }
+  }
+
+  function restore() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(STORE) ?? 'null') as { turns?: Turn[]; open?: boolean } | null;
+      if (Array.isArray(saved?.turns)) turns = saved.turns;
+      return saved?.open === true;
+    } catch {
+      return false;
+    }
+  }
+
+  /** Appends text, turning only site-relative Markdown links into real links. */
+  function addInline(parent: HTMLElement, text: string) {
+    const link = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+    let last = 0;
+    for (const match of text.matchAll(link)) {
+      parent.append(text.slice(last, match.index));
+      const [whole, label, href] = match;
+      if (SAFE_PATH.test(href)) {
+        const anchor = document.createElement('a');
+        anchor.className = 'text-link';
+        anchor.href = href;
+        anchor.textContent = label;
+        parent.append(anchor);
+      } else {
+        parent.append(label);
+      }
+      last = match.index + whole.length;
+    }
+    parent.append(text.slice(last));
+  }
+
+  /** Builds the reply from DOM nodes, so model output can never become HTML. */
+  function renderText(target: HTMLElement, text: string) {
+    target.replaceChildren();
+    let bullets: HTMLUListElement | null = null;
+    for (const raw of text.split('\n')) {
+      const line = raw.trim();
+      if (!line) {
+        bullets = null;
+        continue;
+      }
+      const bullet = line.match(/^[-*•]\s+(.*)$/);
+      if (bullet) {
+        if (!bullets) {
+          bullets = document.createElement('ul');
+          bullets.dir = 'auto';
+          target.append(bullets);
+        }
+        const item = document.createElement('li');
+        addInline(item, bullet[1]);
+        bullets.append(item);
+      } else {
+        bullets = null;
+        const paragraph = document.createElement('p');
+        paragraph.dir = 'auto';
+        addInline(paragraph, line);
+        target.append(paragraph);
+      }
+    }
+  }
+
+  const plainText = (text: string) => text.replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1');
+  /** Hides a link that is still arriving, so "[Label](/pa" never flashes on screen. */
+  const withoutOpenLink = (text: string) => text.replace(/\[[^\]\n]*(?:\]\([^)\n]*)?$/, '');
+
+  function addTurn(role: Turn['role'], content: string) {
+    const element = document.createElement('div');
+    element.className = `chat-turn chat-${role}`;
+    if (role === 'user') {
+      element.dir = 'auto';
+      element.textContent = content;
+    } else {
+      renderText(element, content);
+    }
+    list.append(element);
+    return element;
+  }
+
+  const nearBottom = () => log.scrollHeight - log.scrollTop - log.clientHeight < 80;
+  const toBottom = () => {
+    log.scrollTop = log.scrollHeight;
+  };
+
+  function syncState() {
+    const visitorMessages = turns.filter((turn) => turn.role === 'user').length;
+    const full = visitorMessages >= MAX_VISITOR_MESSAGES;
+    intro.hidden = turns.length > 0;
+    reset.hidden = turns.length === 0;
+    form.hidden = full;
+    limitNote.hidden = !full;
+    sendButton.disabled = busy;
+  }
+
+  function showAlert(message = '') {
+    alertBox.hidden = !message;
+    alertBox.textContent = message;
+  }
+
+  function resizeInput() {
+    input.style.height = 'auto';
+    input.style.height = `${Math.min(input.scrollHeight, 120)}px`;
+  }
+
+  /** Reads our server-sent events and reports each one. */
+  async function readEvents(body: ReadableStream<Uint8Array>, onEvent: (event: ChatEvent) => void) {
+    const reader = body.pipeThrough(new TextDecoderStream()).getReader();
+    let buffer = '';
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) return;
+      buffer += value;
+      const blocks = buffer.split('\n\n');
+      buffer = blocks.pop() ?? '';
+      for (const block of blocks) {
+        if (block.startsWith('data: ')) onEvent(JSON.parse(block.slice(6)) as ChatEvent);
+      }
+    }
+  }
+
+  async function ask(question: string) {
+    if (busy || !question) return;
+    busy = true;
+    showAlert();
+    status.textContent = '';
+    turns.push({ role: 'user', content: question });
+    const visitorBubble = addTurn('user', question);
+    syncState();
+
+    const replyBubble = document.createElement('div');
+    replyBubble.className = 'chat-turn chat-assistant';
+    replyBubble.innerHTML = '<span class="chat-dots" aria-hidden="true"><i></i><i></i><i></i></span>';
+    list.append(replyBubble);
+    toBottom();
+
+    let reply = '';
+    let failure = '';
+    let finished = false;
+    let frame = 0;
+    const paint = () => {
+      frame = 0;
+      const follow = nearBottom();
+      renderText(replyBubble, withoutOpenLink(reply));
+      if (follow) toBottom();
+    };
+
+    try {
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ messages: turns }),
+      });
+      if (!response.ok || !response.body) {
+        const result = (await response.json().catch(() => null)) as { message?: string } | null;
+        throw new Error(result?.message ?? FALLBACK_ERROR);
+      }
+      await readEvents(response.body, (event) => {
+        if (event.type === 'error') failure = event.message;
+        else if (event.type === 'done') finished = true;
+        else {
+          reply = event.type === 'replace' ? event.text : reply + event.text;
+          frame ||= requestAnimationFrame(paint);
+        }
+      });
+      if (!failure && !finished) failure = FALLBACK_ERROR;
+    } catch (error) {
+      failure = error instanceof Error && !(error instanceof TypeError) ? error.message : FALLBACK_ERROR;
+    }
+
+    if (frame) cancelAnimationFrame(frame);
+    busy = false;
+
+    if (failure || !reply.trim()) {
+      // Take the failed question back out, so a retry doesn't send it twice.
+      turns.pop();
+      visitorBubble.remove();
+      replyBubble.remove();
+      if (!input.value) input.value = question;
+      resizeInput();
+      showAlert(failure || FALLBACK_ERROR);
+    } else {
+      renderText(replyBubble, reply);
+      turns.push({ role: 'assistant', content: reply });
+      status.textContent = plainText(reply);
+      if (nearBottom()) toBottom();
+    }
+    syncState();
+    save();
+  }
+
+  function submit() {
+    if (busy) return;
+    const question = input.value.trim();
+    if (!question) return;
+    input.value = '';
+    resizeInput();
+    void ask(question);
+  }
+
+  function open(animate: boolean) {
+    panel.classList.toggle('chat-animate', animate);
+    panel.show();
+    launch.hidden = true;
+    toBottom();
+    // Touch devices would pop the keyboard over the conversation.
+    if (animate && matchMedia('(hover: hover) and (pointer: fine)').matches) input.focus();
+    save();
+  }
+
+  function close() {
+    panel.close();
+    launch.hidden = false;
+    launch.focus();
+    save(false);
+  }
+
+  launch.addEventListener('click', () => open(true));
+  pick('close').addEventListener('click', close);
+  panel.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') close();
+  });
+
+  reset.addEventListener('click', () => {
+    if (busy) return;
+    turns = [];
+    list.replaceChildren();
+    showAlert();
+    status.textContent = '';
+    syncState();
+    save();
+    input.focus();
+  });
+
+  root.querySelectorAll<HTMLButtonElement>('[data-chat-starter]').forEach((button) => {
+    button.addEventListener('click', () => void ask(button.textContent!.trim()));
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    submit();
+  });
+  input.addEventListener('input', resizeInput);
+  input.addEventListener('keydown', (event) => {
+    // isComposing keeps Enter free for confirming IME text.
+    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      submit();
+    }
+  });
+
+  const wasOpen = restore();
+  turns.forEach((turn) => addTurn(turn.role, turn.content));
+  syncState();
+  if (wasOpen) open(false);
+</script>
+
+<style is:global>
+  .chat-launch {
+    position: fixed;
+    /* Above the section tabs (30), below the site header and its menu (50). */
+    z-index: 40;
+    right: 20px;
+    bottom: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 20px 0 16px;
+    border: 0;
+    border-radius: 980px;
+    background: var(--green);
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 560;
+    box-shadow: 0 6px 20px rgb(6 21 15 / 0.24);
+    cursor: pointer;
+    transition: background-color 160ms ease, transform 140ms var(--ease-out);
+  }
+
+  .chat-launch:active {
+    transform: scale(0.97);
+  }
+
+  .chat-panel[open] {
+    position: fixed;
+    z-index: 40;
+    inset: auto 20px 20px auto;
+    display: flex;
+    flex-direction: column;
+    width: 400px;
+    max-width: calc(100vw - 24px);
+    height: min(640px, calc(100dvh - var(--header) - 32px));
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 18px 50px rgb(6 21 15 / 0.22);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chat-panel.chat-animate[open] {
+      transform-origin: bottom right;
+      animation: chat-in 200ms var(--ease-out);
+    }
+  }
+
+  @keyframes chat-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+
+  .chat-head {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 8px 8px 18px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .chat-head h2 {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--display);
+    font-size: 17px;
+    font-weight: 580;
+    letter-spacing: -0.01em;
+  }
+
+  .chat-close,
+  .chat-text-btn {
+    min-width: 44px;
+    min-height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .chat-close {
+    display: grid;
+    place-items: center;
+  }
+
+  .chat-text-btn {
+    padding-inline: 10px;
+  }
+
+  .chat-log {
+    flex: 1;
+    min-height: 0;
+    padding: 18px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .chat-log:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .chat-intro > p {
+    color: var(--ink-2);
+  }
+
+  .chat-starters {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .chat-starters button {
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: 22px;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: 15.5px;
+    text-align: start;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+
+  .chat-turn {
+    font-size: 16px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  .chat-turn + .chat-turn {
+    margin-top: 14px;
+  }
+
+  .chat-user {
+    width: fit-content;
+    max-width: 85%;
+    margin-left: auto;
+    padding: 9px 14px;
+    border-radius: 14px;
+    background: var(--mist);
+    white-space: pre-wrap;
+  }
+
+  .chat-assistant > * + * {
+    margin-top: 10px;
+  }
+
+  .chat-assistant ul {
+    padding-inline-start: 20px;
+    list-style: disc;
+  }
+
+  .chat-assistant li + li {
+    margin-top: 6px;
+  }
+
+  .chat-dots {
+    display: inline-flex;
+    gap: 5px;
+    padding-block: 8px;
+  }
+
+  .chat-dots i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chat-dots i {
+      animation: chat-dot 1100ms ease-in-out infinite;
+    }
+    .chat-dots i:nth-child(2) {
+      animation-delay: 160ms;
+    }
+    .chat-dots i:nth-child(3) {
+      animation-delay: 320ms;
+    }
+  }
+
+  @keyframes chat-dot {
+    0%,
+    60%,
+    100% {
+      opacity: 0.4;
+    }
+    30% {
+      opacity: 1;
+    }
+  }
+
+  .chat-alert {
+    margin: 0 14px 8px;
+    color: #b3261e;
+    font-size: 15px;
+  }
+
+  .chat-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 10px 12px 6px;
+    border-top: 1px solid var(--line);
+  }
+
+  .chat-form textarea {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    max-height: 120px;
+    padding: 10px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    /* 16px stops iOS zooming the page when the field is focused. */
+    font-size: 16px;
+    line-height: 1.4;
+    resize: none;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .chat-form textarea:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 0 1px var(--green);
+  }
+
+  .chat-send {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--green);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 160ms ease, opacity 160ms ease, transform 140ms var(--ease-out);
+  }
+
+  .chat-send:active {
+    transform: scale(0.95);
+  }
+
+  .chat-send:disabled {
+    opacity: 0.5;
+    cursor: progress;
+  }
+
+  .chat-limit {
+    padding: 12px 18px 4px;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+  }
+
+  .chat-note {
+    padding: 4px 18px 12px;
+    color: var(--ink-2);
+    font-size: 14.5px;
+    line-height: 1.4;
+  }
+
+  .chat-vh {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .chat-launch:hover,
+    .chat-send:hover:not(:disabled) {
+      background: var(--green-press);
+    }
+    .chat-close:hover,
+    .chat-text-btn:hover {
+      background: var(--mist);
+      color: var(--ink);
+    }
+    .chat-starters button:hover {
+      border-color: var(--green);
+      background: var(--mist);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .chat-panel[open] {
+      inset: auto 12px 12px;
+      width: auto;
+      max-width: none;
+    }
+    .chat-launch {
+      right: 12px;
+      bottom: 12px;
+    }
+  }
+
+  @media print {
+    .chat {
+      display: none;
+    }
+  }
+</style>

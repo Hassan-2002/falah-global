@@ -1,0 +1,480 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import { contact, meta, photo, sectorPhoto, sectors, services } from '../lib/site';
+
+const slides = [
+  { n: 71, alt: 'Highway interchange at sunset', label: 'Infrastructure & Transportation' },
+  { n: 68, alt: 'Offshore platform lit up at night', label: 'Marine & Offshore Structures' },
+  { n: 73, alt: 'Refinery distillation columns at dusk', label: 'Energy & Power' },
+  { n: 83, alt: 'Battery energy storage containers at a substation at sunset', label: 'Hydrogen & Energy Transition' },
+  { n: 79, alt: 'Conveyor crossing an open-pit mine', label: 'Mining & Metals' },
+];
+
+const stats = [
+  { count: 30, suffix: '+', label: 'Years of Leadership Experience' },
+  { count: 10, suffix: '+', label: 'Major Project Sectors' },
+  { count: 7, suffix: '', label: 'Core Service Domains' },
+  { count: 2030, suffix: '', label: 'Vision-Aligned Partner' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'FALAH GLOBAL CO.',
+  url: 'https://falah-global.com',
+  logo: 'https://falah-global.com/icon-512.png',
+  telephone: contact.phone,
+  email: contact.emails[0],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Office 101, First Floor, Building No. 3256, Asmar Ibn Mudhris Street, Al Jumah District',
+    addressLocality: 'Al-Madinah Al-Munawarah',
+    postalCode: '42316',
+    addressCountry: 'SA',
+  },
+};
+
+const arrow = 'M3 12h17m-7-7 7 7-7 7';
+const number = (index: number) => String(index + 1).padStart(2, '0');
+---
+
+<Base title={meta.home.title} description={meta.home.desc} schema={schema}>
+  <section class="hero over-photo" data-hero>
+    <div class="slides">
+      {
+        slides.map((slide, index) => (
+          <div class:list={['slide', { on: index === 0 }]} data-slide>
+            <Image src={photo(slide.n)} alt={slide.alt} widths={[768, 1280, 1920]} sizes="100vw" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'auto'} />
+          </div>
+        ))
+      }
+    </div>
+    <div class="scrim"></div>
+
+    <div class="wrap hero-copy">
+      <h1 class="d1">
+        <span class="anim-line" style="--i:0"><span>Engineering Excellence.</span></span>
+        <span class="anim-line" style="--i:1"><span>Delivering Value.</span></span>
+        <span class="anim-line accent" style="--i:2"><span>Empowering Transformation.</span></span>
+      </h1>
+      <div class="actions anim-fade">
+        <a class="btn" href="/contact">Contact Us</a>
+        <a class="btn btn-ghost-light" href="/sectors">Explore Our Sectors</a>
+      </div>
+    </div>
+
+    <div class="wrap hero-tabs anim-fade">
+      <div class="tabs" role="group" aria-label="Featured sectors">
+        {
+          slides.map((slide) => (
+            <button type="button" data-tab aria-label={`Show ${slide.label}`}>
+              <span class="tab-track"><span class="tab-fill" data-fill></span></span>
+              <span class="tab-label">{slide.label}</span>
+            </button>
+          ))
+        }
+      </div>
+      <button class="pause" type="button" data-pause data-state="playing" aria-label="Pause slideshow">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+          <rect class="i-pause" x="6" y="4" width="4" height="16"></rect>
+          <rect class="i-pause" x="14" y="4" width="4" height="16"></rect>
+          <path class="i-play" d="M7 4v16l13-8z"></path>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="wrap stats-band">
+    <p class="manifesto" data-words>
+      FALAH GLOBAL CO. delivers world-class engineering with measurable, high-impact value. We integrate advanced
+      expertise, innovation, and precision to execute every project with excellence. As a trusted partner, we drive
+      smarter, sustainable, and resilient outcomes for the future.
+    </p>
+    <dl class="stats">
+      {
+        stats.map((stat) => (
+          <div>
+            <dt>{stat.label}</dt>
+            <dd data-count={stat.count} data-suffix={stat.suffix}>{stat.count}{stat.suffix}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="section sectors" data-slider aria-labelledby="sectors-title">
+    <div class="wrap slider-head">
+      <h2 class="d2" id="sectors-title">Our Sectors</h2>
+      <div class="slider-btns">
+        <button type="button" aria-label="Previous sectors" data-slider-prev>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7" /></svg>
+        </button>
+        <button type="button" aria-label="Next sectors" data-slider-next>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d={arrow} /></svg>
+        </button>
+      </div>
+    </div>
+    <ul class="slider-track" data-slider-track>
+      {
+        sectors.map((sector, index) => (
+          <li>
+            <a href={`/sectors#${sector.slug}`}>
+              <Image src={photo(sectorPhoto[sector.slug].n)} alt={sectorPhoto[sector.slug].alt} widths={[400, 720]} sizes="(min-width: 760px) 320px, 72vw" />
+              <h3><span class="num">{number(index)}</span>{sector.title}</h3>
+              <p>{sector.strap}</p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section services-list">
+    <div class="wrap split">
+      <h2 class="d2 split-sticky">Our Services</h2>
+      <ul class="rows">
+        {
+          services.map((service, index) => (
+            <li>
+              <a href={`/services/${service.slug}`}>
+                <h3><span class="num">{number(index)}</span>{service.title}</h3>
+                <p>{service.short}</p>
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d={arrow} /></svg>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Cta
+    title="Ready to Start Your Next Project?"
+    body="Partner with FALAH GLOBAL CO.… Let's build something exceptional together"
+    primary={{ label: 'Contact Us', href: '/contact' }}
+    secondary={{ label: 'Explore More', href: '/about' }}
+  />
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    margin: 12px 12px 0;
+    min-height: clamp(540px, calc(100svh - var(--header) - 136px), 760px);
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--deep);
+    color: #fff;
+  }
+  .slides,
+  .slide,
+  .scrim {
+    position: absolute;
+    inset: 0;
+  }
+  .slides {
+    isolation: isolate;
+  }
+  .slide {
+    opacity: 0;
+  }
+  .slide.on {
+    opacity: 1;
+  }
+  .slide :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .scrim {
+    background:
+      linear-gradient(90deg, rgb(6 21 15 / 0.86) 0%, rgb(6 21 15 / 0.5) 52%, rgb(6 21 15 / 0.08) 100%),
+      linear-gradient(0deg, rgb(6 21 15 / 0.78) 0%, rgb(6 21 15 / 0) 42%);
+  }
+  .hero-copy,
+  .hero-tabs {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+  }
+  .hero-copy {
+    padding-top: 40px;
+  }
+  .hero-copy .actions {
+    margin-top: clamp(20px, 2.2vw, 28px);
+  }
+  .hero-tabs {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    padding-block: clamp(24px, 2.6vw, 36px) 22px;
+  }
+  .tabs {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+  .tabs button {
+    display: block;
+    padding: 12px 0 0;
+    border: 0;
+    background: none;
+    color: var(--on-deep-2);
+    font: inherit;
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+    transition: color 200ms ease;
+  }
+  .tabs button[aria-current='true'] {
+    color: #fff;
+  }
+  .tab-track {
+    display: block;
+    height: 2px;
+    margin-bottom: 12px;
+    background: rgb(255 255 255 / 0.28);
+  }
+  .tab-fill {
+    display: block;
+    height: 100%;
+    background: var(--glow);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  button[aria-current='true'] .tab-fill {
+    animation: tab-progress 7s linear forwards;
+    animation-play-state: var(--slideshow, running);
+  }
+  @keyframes tab-progress {
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button[aria-current='true'] .tab-fill {
+      animation: none;
+      transform: scaleX(1);
+    }
+    .slide {
+      transition: opacity 200ms ease;
+    }
+  }
+  .pause {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgb(255 255 255 / 0.45);
+    border-radius: 50%;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+    transition: border-color 160ms ease;
+  }
+  .pause[data-state='playing'] .i-play,
+  .pause[data-state='paused'] .i-pause {
+    display: none;
+  }
+  @media (max-width: 759px) {
+    .tab-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .tab-track {
+      margin-bottom: 0;
+    }
+    .tabs button {
+      padding-block: 21px;
+    }
+  }
+
+  .stats-band {
+    padding-block: var(--section) clamp(36px, 4vw, 56px);
+  }
+  .manifesto {
+    max-width: 32em;
+    font-family: var(--display);
+    font-size: clamp(1.625rem, 2.8vw, 2.625rem);
+    font-weight: 480;
+    line-height: 1.3;
+    letter-spacing: -0.014em;
+  }
+  .manifesto :global(span) {
+    transition: opacity 200ms linear;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 16px;
+    margin-top: clamp(36px, 4.4vw, 60px);
+    padding-top: clamp(22px, 2.4vw, 30px);
+    border-top: 1px solid var(--line);
+  }
+  .stats > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+  }
+  .stats dt {
+    color: var(--ink-2);
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .stats dd {
+    color: var(--green);
+    font-family: var(--display);
+    font-size: clamp(2.25rem, 3.6vw, 3.25rem);
+    font-weight: 560;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  @media (min-width: 760px) {
+    .stats {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .num {
+    margin-right: 8px;
+    color: var(--green-press);
+    font-variant-numeric: tabular-nums;
+  }
+  .sectors {
+    padding-top: clamp(24px, 3vw, 40px);
+    padding-bottom: 0;
+  }
+  .slider-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: clamp(18px, 2.2vw, 28px);
+  }
+  .slider-btns {
+    display: flex;
+    gap: 8px;
+  }
+  .slider-btns button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 160ms ease, opacity 160ms ease, transform 120ms var(--ease-out);
+  }
+  .slider-btns button:active {
+    transform: scale(0.95);
+  }
+  .slider-btns button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .slider-btns svg {
+    width: 18px;
+    height: 18px;
+  }
+  .slider-track {
+    --edge: max(var(--gutter), calc((100vw - 1320px) / 2 + var(--gutter)));
+    display: flex;
+    gap: 16px;
+    padding-inline: var(--edge);
+    scroll-padding-inline: var(--edge);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .slider-track::-webkit-scrollbar {
+    display: none;
+  }
+  .slider-track li {
+    flex: none;
+    width: min(76vw, 330px);
+    scroll-snap-align: start;
+  }
+  .slider-track :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+    object-fit: cover;
+  }
+  .slider-track h3,
+  .services-list h3 {
+    font-family: var(--display);
+    font-size: 1.25rem;
+    font-weight: 580;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    transition: color 160ms ease;
+  }
+  .slider-track h3 {
+    margin-top: 12px;
+  }
+  .slider-track p {
+    margin-top: 4px;
+    color: var(--ink-2);
+    font-size: 16px;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  .services-list a {
+    position: relative;
+    display: grid;
+    gap: 4px var(--gutter);
+    padding-block: 14px;
+    padding-right: 36px;
+  }
+  .services-list p {
+    color: var(--ink-2);
+    font-size: 16px;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  .services-list .arrow {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 18px;
+    height: 18px;
+    margin-top: -9px;
+    color: var(--green);
+  }
+  @media (min-width: 760px) {
+    .services-list a {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: center;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .pause:hover,
+    .slider-btns button:hover:not(:disabled) {
+      border-color: currentColor;
+    }
+    .slider-track a:hover h3,
+    .services-list a:hover h3 {
+      color: var(--green);
+    }
+    .services-list a:hover .arrow {
+      transform: translateX(4px);
+    }
+  }
+</style>

@@ -1,0 +1,39 @@
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-api]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const label = button.textContent;
+
+    const show = (state: 'ok' | 'error', message: string) => {
+      status.dataset.state = state;
+      status.textContent = message;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (button.getAttribute('aria-busy') === 'true') return;
+
+      const file = form.querySelector<HTMLInputElement>('input[type="file"]')?.files?.[0];
+      if (file && file.size > 5 * 1024 * 1024) {
+        show('error', 'Your resume must be 5MB or smaller.');
+        return;
+      }
+
+      button.setAttribute('aria-busy', 'true');
+      button.textContent = 'Sending…';
+      status.textContent = '';
+
+      try {
+        const response = await fetch(form.dataset.api!, { method: 'POST', body: new FormData(form) });
+        const result = (await response.json()) as { ok: boolean; message: string };
+        show(result.ok ? 'ok' : 'error', result.message);
+        if (result.ok) form.reset();
+      } catch {
+        show('error', `We could not send this just now. Please email ${form.dataset.fallback}.`);
+      } finally {
+        button.removeAttribute('aria-busy');
+        button.textContent = label;
+      }
+    });
+  });
+</script>

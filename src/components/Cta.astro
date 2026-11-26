@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import { photo } from '../lib/site';
+
+interface Action {
+  label: string;
+  href: string;
+}
+interface Props {
+  title: string;
+  body: string;
+  primary: Action;
+  secondary?: Action;
+  image?: number;
+}
+const { title, body, primary, secondary, image = 68 } = Astro.props;
+---
+
+<section class="cta over-photo">
+  <Image src={photo(image)} alt="" widths={[768, 1280, 1920]} sizes="100vw" />
+  <div class="wrap inner">
+    <h2 class="d2">{title}</h2>
+    <div class="side">
+      <p>{body}</p>
+      <div class="actions">
+        <a class="btn" href={primary.href}>{primary.label}</a>
+        {secondary && <a class="btn btn-ghost-light" href={secondary.href}>{secondary.label}</a>}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin: 12px;
+    min-height: clamp(300px, 42svh, 400px);
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--deep);
+    color: #fff;
+  }
+  .cta > :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cta::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgb(6 21 15 / 0.82), rgb(6 21 15 / 0.42));
+  }
+  .inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 28px var(--gutter);
+    width: 100%;
+    padding-block: 48px;
+  }
+  .side p {
+    max-width: 52ch;
+    margin-bottom: 22px;
+    font-size: 18px;
+    text-wrap: pretty;
+  }
+  @media (min-width: 1020px) {
+    .inner {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+    }
+  }
+</style>

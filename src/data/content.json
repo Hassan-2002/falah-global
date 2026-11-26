@@ -1,0 +1,1703 @@
+{
+  "meta": {
+    "home": {
+      "title": "FALAH GLOBAL CO. - Engineering Excellence. Delivering Value. Empowering Transformation.",
+      "desc": "Premier multidisciplinary engineering, project management, and technology enterprise delivering integrated, world-class solutions across industrial, infrastructure, healthcare, and digital sectors. 30+ years of multinational leadership experience."
+    },
+    "about": {
+      "title": "About Us | FALAH GLOBAL CO.",
+      "desc": "FALAH GLOBAL CO. is a multidisciplinary engineering, project management, and technology enterprise based in Al-Madinah Al-Munawarah, Saudi Arabia, built on 30+ years of multinational leadership experience."
+    },
+    "sectors": {
+      "title": "Sectors | FALAH GLOBAL CO.",
+      "desc": "Sectors served by FALAH GLOBAL CO.: energy & power, infrastructure & transportation, water & environment, industrial & manufacturing, healthcare, mining & metals, marine & offshore, hydrogen & energy transition, and more."
+    },
+    "services": {
+      "title": "Our Services | FALAH GLOBAL CO.",
+      "desc": "Integrated services from FALAH GLOBAL CO.: engineering & design, project & program management, procurement & contract management, construction, testing & inspection, IT & digital transformation, and medical equipment & healthcare solutions."
+    },
+    "careers": {
+      "title": "Careers | FALAH GLOBAL CO.",
+      "desc": "Join FALAH GLOBAL CO. Explore career opportunities in engineering, project management, construction, and digital transformation in Al-Madinah Al-Munawarah, Saudi Arabia."
+    },
+    "contact": {
+      "title": "Contact Us | FALAH GLOBAL CO.",
+      "desc": "Contact FALAH GLOBAL CO. — Office 101, First Floor, Building No. 3256, Asmar Ibn Mudhris Street, Al Jumah District, Al-Madinah Al-Munawarah 42316, Saudi Arabia. Phone +966-55-820-2463."
+    }
+  },
+  "sectors": [
+    {
+      "title": "Energy & Power",
+      "strap": "Secure, reliable, and future-ready energy solutions.",
+      "projects": [
+        {
+          "name": "Onshore Oil & Gas Production",
+          "note": "(e.g., wellheads, gathering systems, pipelines, terminals)"
+        },
+        {
+          "name": "Offshore Oil & Gas",
+          "note": "(e.g., platforms, FPSO, subsea pipelines, jackets, topsides)"
+        },
+        {
+          "name": "Refineries & Petrochemicals",
+          "note": "(e.g., Greenfield & brownfield expansions, debottlenecking)"
+        },
+        {
+          "name": "Power Generation",
+          "children": [
+            "Combined Cycle Gas Turbine (CCGT) Plants",
+            "Simple Cycle Gas Turbine (SCGT)",
+            "Renewable Energy: Solar PV, CSP, Wind, Geothermal, Biomass",
+            "Nuclear Power"
+          ]
+        },
+        {
+          "name": "Transmission & Distribution",
+          "children": [
+            "OHTL (Overhead Transmission Lines)",
+            "Substations (AIS/GIS)",
+            "Distribution Networks (MV/LV)"
+          ]
+        }
+      ],
+      "services": [
+        {
+          "name": "Project & Program Management",
+          "desc": "PMC, Owner's Engineer, FEED-to-EPC oversight, shutdown planning, commissioning management"
+        },
+        {
+          "name": "Engineering & Design",
+          "desc": "Process, mechanical, piping, electrical, instrumentation, control system engineering; HAZOP/HAZID; energy optimization"
+        },
+        {
+          "name": "Procurement & Contract Management",
+          "desc": "Vendor qualification, long-lead item management, expediting, logistics for refineries, petrochemicals, IPP/CPP plants"
+        },
+        {
+          "name": "Construction Services",
+          "desc": "Civil, structural, mechanical, piping, E&I installation, pre-commissioning, startup, turnaround execution"
+        },
+        {
+          "name": "Testing & Inspection",
+          "desc": "NDT, welding inspection, material testing, FAT/SAT, plant integrity assessment, safety compliance"
+        },
+        {
+          "name": "Digital & IT Transformation",
+          "desc": "SCADA integration, DCS/PLC upgrades, digital twins, real-time dashboards, PMIS for large energy projects"
+        },
+        {
+          "name": "Healthcare Technical Support (where applicable)",
+          "desc": "Medical facility systems inside industrial complexes, emergency response units."
+        }
+      ],
+      "slug": "energy-power"
+    },
+    {
+      "title": "Water & Environmental",
+      "strap": "Engineering sustainable water and environmental resilience.",
+      "projects": [
+        {
+          "name": "Desalination Plants (RO, MSF, MED)"
+        },
+        {
+          "name": "Water Treatment Plants (WTP)"
+        },
+        {
+          "name": "Sewage Treatment Plants (STP)"
+        },
+        {
+          "name": "Effluent Treatment Plants (ETP)"
+        },
+        {
+          "name": "Stormwater Drainage Systems"
+        },
+        {
+          "name": "Irrigation Networks & Dams"
+        },
+        {
+          "name": "Flood Protection & Environmental Restoration Projects"
+        }
+      ],
+      "services": [
+        {
+          "name": "Project & Program Management",
+          "desc": "PMO, risk, cost, and interface management for desalination, wastewater, stormwater, and sustainability projects"
+        },
+        {
+          "name": "Engineering & Design",
+          "desc": "Hydraulic modelling, WTP/WWTP design, RO system engineering, pipeline routing, civil structures, dams, canals"
+        },
+        {
+          "name": "Procurement & Contract Management",
+          "desc": "Specialized equipment procurement (pumps, membranes, valves), vendor audits, logistics for water treatment"
+        },
+        {
+          "name": "Construction Services",
+          "desc": "Pipeline construction, plant civil works, mechanical installation, tank erection, SCADA/automation integration"
+        },
+        {
+          "name": "Testing & Inspection",
+          "desc": "Water quality analysis, soil and material testing, pipeline hydrotesting, leak detection, environmental compliance"
+        },
+        {
+          "name": "Digital & IT Transformation",
+          "desc": "Smart water networks, IoT metering, SCADA integration, dashboards for water authority monitoring"
+        },
+        {
+          "name": "Healthcare Technical Support",
+          "desc": "Medical water treatment and filtration systems in hospitals."
+        }
+      ],
+      "slug": "water-environmental"
+    },
+    {
+      "title": "Infrastructure & Transportation",
+      "strap": "Connecting communities through modern, efficient infrastructure.",
+      "projects": [
+        {
+          "name": "Highways, Roads, and Bridges"
+        },
+        {
+          "name": "Railway & Metro Projects"
+        },
+        {
+          "name": "Airports (Terminals, Runways, Support Facilities)"
+        },
+        {
+          "name": "Ports & Harbors (Onshore/Offshore Marine Works)"
+        },
+        {
+          "name": "Tunnels & Underground Infrastructure"
+        },
+        {
+          "name": "Smart Cities & Urban Development Projects"
+        }
+      ],
+      "services": [
+        {
+          "name": "Project & Program Management",
+          "desc": "Mega-program delivery, multi-package coordination, scheduling, interface management, PMO"
+        },
+        {
+          "name": "Engineering & Design",
+          "desc": "Roadway, geotechnical, structural, airport systems, ITS, lighting, stormwater, utility relocation design"
+        },
+        {
+          "name": "Procurement & Contract Management",
+          "desc": "Public works tendering, contract administration, vendor compliance, quantity verification"
+        },
+        {
+          "name": "Construction Services",
+          "desc": "Road building, bridges, tunnels, rail installation, utility networks, airport civil & MEP works"
+        },
+        {
+          "name": "Testing & Inspection",
+          "desc": "Pavement, asphalt, concrete labs, geotechnical testing, load testing, QC/QA field services"
+        },
+        {
+          "name": "Digital & IT Transformation",
+          "desc": "Smart city systems, ITS, transport data dashboards, BIM for infrastructure, digital twins"
+        },
+        {
+          "name": "Healthcare Technical Support",
+          "desc": "Medical facilities inside terminals, emergency clinics, airport health systems."
+        }
+      ],
+      "slug": "infrastructure-transportation"
+    },
+    {
+      "title": "Industrial & Manufacturing",
+      "strap": "High-performance industrial systems that power productivity.",
+      "projects": [
+        {
+          "name": "Greenfield Industrial Complexes"
+        },
+        {
+          "name": "Brownfield Plant Expansions / Revamps"
+        },
+        {
+          "name": "Fertilizer, Cement, and Steel Plants"
+        },
+        {
+          "name": "Pharmaceutical & Chemical Plants"
+        },
+        {
+          "name": "Data Centers & IT Parks"
+        },
+        {
+          "name": "Food & Beverage Processing Units"
+        },
+        {
+          "name": "Warehousing & Logistics Hubs"
+        }
+      ],
+      "services": [
+        {
+          "name": "Project & Program Management",
+          "desc": "Owner's engineer, EPCM management, schedule/cost governance for chemical, fertilizer, metal, FMCG plants"
+        },
+        {
+          "name": "Engineering & Design",
+          "desc": "Process engineering, utilities, HVAC, fire protection, electrical, control systems, safety studies"
+        },
+        {
+          "name": "Procurement & Contract Management",
+          "desc": "OEM engagement, vendor audits, FAT, spare parts management, warehouse logistics"
+        },
+        {
+          "name": "Construction Services",
+          "desc": "Civil, structural steel, mechanical erection, piping, utilities, electrical, commissioning"
+        },
+        {
+          "name": "Testing & Inspection",
+          "desc": "Material testing, pressure testing, calibration, NDT, QA/QC for fabrication and installation"
+        },
+        {
+          "name": "Digital & IT Transformation",
+          "desc": "Industrial automation, IIoT, predictive maintenance dashboards, MES, cybersecurity"
+        },
+        {
+          "name": "Healthcare Technical Support",
+          "desc": "On-site clinic equipment maintenance for industrial complexes."
+        }
+      ],
+      "slug": "industrial-manufacturing"
+    },
+    {
+      "title": "Buildings & Real Estate",
+      "strap": "Smart, efficient, and future-proof built environments.",
+      "projects": [
+        {
+          "name": "Residential Complexes"
+        },
+        {
+          "name": "Commercial Buildings & Business Parks"
+        },
+        {
+          "name": "Hospitals & Healthcare Facilities"
+        },
+        {
+          "name": "Hotels, Resorts & Hospitality Projects"
+        },
+        {
+          "name": "Schools, Universities, and Training Centers"
+        },
+        {
+          "name": "Retail Malls & Entertainment Complexes"
+        },
+        {
+          "name": "Luxury Villas & Mixed-Use Developments"
+        }
+      ],
+      "services": [
+        {
+          "name": "Project & Program Management",
+          "desc": "Design management, schedule/cost control, coordination with architects, consultants, and contractors"
+        },
+        {
+          "name": "Engineering & Design",
+          "desc": "Architectural support, structural design, MEP engineering, façade engineering, green building design (LEED)"
+        },
+        {
+          "name": "Procurement & Contract Management",
+          "desc": "Building materials procurement, supplier evaluation, contract admin, fit-out packages"
+        },
+        {
+          "name": "Construction Services",
+          "desc": "Structural works, finishing, MEP installation, ELV systems, fire systems, lifts/escalators"
+        },
+        {
+          "name": "Testing & Inspection",
+          "desc": "Concrete/asphalt testing, MEP testing, commissioning tests, energy performance testing"
+        },
+        {
+          "name": "Digital & IT Transformation",
+          "desc": "BMS/IBMS, smart building systems, security systems, digital access, ICT networks"
+        },
+        {
+          "name": "Medical Technical Support",
+          "desc": "Medical rooms/clinics inside buildings and hotels."
+        }
+      ],
+      "slug": "buildings-real-estate"
+    },
+    {
+      "title": "Marine & Offshore Structures",
+      "strap": "Robust engineering for demanding marine and offshore challenges.",
+      "projects": [
+        {
+          "name": "Offshore Platforms (Fixed & Floating)"
+        },
+        {
+          "name": "Subsea Pipelines & Cables"
+        },
+        {
+          "name": "Harbor and Jetty Construction"
+        },
+        {
+          "name": "Dry Docks, Shipyards & Marine Terminals"
+        }
+      ],
+      "services": [
+        {
+          "name": "Project & Program Management",
+          "desc": "EPC interface coordination, marine program controls, multi-disciplinary delivery"
+        },
+        {
+          "name": "Engineering & Design",
+          "desc": "Marine structures, offshore jackets, breakwaters, quay walls, dredging design, geotechnical engineering"
+        },
+        {
+          "name": "Procurement & Contract Management",
+          "desc": "Marine equipment, specialized marine contractors, QA/QC for steel structures"
+        },
+        {
+          "name": "Construction Services",
+          "desc": "Jetty construction, piling, dredging supervision, offshore platform services"
+        },
+        {
+          "name": "Testing & Inspection",
+          "desc": "NDT for marine steel, material testing, concrete mix design for marine durability"
+        },
+        {
+          "name": "Digital & IT Transformation",
+          "desc": "Marine control systems, navigation systems, maritime IoT monitoring"
+        },
+        {
+          "name": "Healthcare Technical Support",
+          "desc": "Emergency medical equipment for offshore/onboard facilities."
+        }
+      ],
+      "slug": "marine-offshore-structures"
+    },
+    {
+      "title": "Mining & Metals",
+      "strap": "Operational excellence and value-focused mining solutions.",
+      "projects": [
+        {
+          "name": "Mining Operations (Open Pit / Underground)"
+        },
+        {
+          "name": "Ore Processing & Beneficiation Plants"
+        },
+        {
+          "name": "Smelters & Refining Units"
+        },
+        {
+          "name": "Material Handling Systems (Conveyors, Crushers)"
+        }
+      ],
+      "services": [
+        {
+          "name": "Project & Program Management",
+          "desc": "Program control for mining expansions, EPCM oversight, shutdown coordination"
+        },
+        {
+          "name": "Engineering & Design",
+          "desc": "Process plant design, conveyor systems, mineral processing, crushing, beneficiation"
+        },
+        {
+          "name": "Procurement & Contract Management",
+          "desc": "Heavy mining equipment procurement, vendor management, spare parts, logistics"
+        },
+        {
+          "name": "Construction Services",
+          "desc": "Plant installation, civil & structural works, mechanical erection, long conveyor lines"
+        },
+        {
+          "name": "Testing & Inspection",
+          "desc": "Soil testing, material testing, NDT for mining equipment, QA/QC for foundations"
+        },
+        {
+          "name": "Digital & IT Transformation",
+          "desc": "Mine automation, AI-based predictive maintenance, SCADA, IoT sensors"
+        },
+        {
+          "name": "Healthcare Technical Support",
+          "desc": "Mine medical units, clinic equipment, calibration, safety med-tech."
+        }
+      ],
+      "slug": "mining-metals"
+    },
+    {
+      "title": "Hydrogen & Energy Transition",
+      "strap": "Driving the shift toward low-carbon and next-generation energy.",
+      "projects": [
+        {
+          "name": "Hydrogen Production Plants (Green/Blue Hydrogen)"
+        },
+        {
+          "name": "Carbon Capture, Utilization & Storage (CCUS)"
+        },
+        {
+          "name": "Battery Energy Storage Systems (BESS)"
+        },
+        {
+          "name": "Ammonia Production for Energy Transport"
+        }
+      ],
+      "services": [
+        {
+          "name": "Project & Program Management",
+          "desc": "EPCM oversight for new-energy facilities, FEED-to-EPC governance"
+        },
+        {
+          "name": "Engineering & Design",
+          "desc": "Electrolyzer engineering, battery systems, storage systems, CCUS design, solar/wind integration"
+        },
+        {
+          "name": "Procurement & Contract Management",
+          "desc": "Specialized hydrogen and renewable equipment procurement, expediting"
+        },
+        {
+          "name": "Construction Services",
+          "desc": "Hydrogen plant construction, storage tanks, process piping, electrical systems"
+        },
+        {
+          "name": "Testing & Inspection",
+          "desc": "Hydrogen equipment testing, renewable energy QA/QC, NDT, commissioning tests"
+        },
+        {
+          "name": "Digital & IT Transformation",
+          "desc": "Energy analytics, smart grid integration, digital twins, battery monitoring systems"
+        },
+        {
+          "name": "Healthcare Technical Support",
+          "desc": "Safety equipment and medical system support hydrogen facilities."
+        }
+      ],
+      "slug": "hydrogen-energy-transition"
+    },
+    {
+      "title": "Maintenance & Upgradation Projects",
+      "strap": "Extending asset life with safe, reliable, and efficient upgrades.",
+      "projects": [
+        {
+          "name": "Plant Turnaround (TAR) / Shutdown Maintenance"
+        },
+        {
+          "name": "Retrofit, Revamp, and Modernization (RRM)"
+        },
+        {
+          "name": "Reliability Improvement & Asset Integrity Programs"
+        }
+      ],
+      "services": [
+        {
+          "name": "Project & Program Management",
+          "desc": "Shutdown planning, asset integrity programs, turnaround coordination"
+        },
+        {
+          "name": "Engineering & Design",
+          "desc": "Reverse engineering, upgrade design, mechanical/structural integrity engineering"
+        },
+        {
+          "name": "Procurement & Contract Management",
+          "desc": "Spare parts procurement, vendor audits, contract management for revamps"
+        },
+        {
+          "name": "Construction Services",
+          "desc": "Retrofit installation, piping/equipment replacement, E&I upgrades"
+        },
+        {
+          "name": "Testing & Inspection",
+          "desc": "NDT, thickness measurement, vibration analysis, reliability testing"
+        },
+        {
+          "name": "Digital & IT Transformation",
+          "desc": "CMMS, IoT sensors, predictive maintenance dashboards"
+        },
+        {
+          "name": "Healthcare Technical Support",
+          "desc": "Industrial medical equipment support for site clinics."
+        }
+      ],
+      "slug": "maintenance-upgradation-projects"
+    },
+    {
+      "title": "Special & Strategic Projects",
+      "strap": "Tailored solutions for high-impact, mission-critical projects.",
+      "projects": [
+        {
+          "name": "Defense & Aerospace Facilities"
+        },
+        {
+          "name": "Space Infrastructure (Launch Pads, Test Facilities)"
+        },
+        {
+          "name": "Research Laboratories & R&D Centers"
+        },
+        {
+          "name": "Smart Grid & Digital Infrastructure"
+        },
+        {
+          "name": "Vision 2030 Giga Projects"
+        }
+      ],
+      "services": [
+        {
+          "name": "Project & Program Management",
+          "desc": "High-security PMO, multi-stakeholder governance, giga-project controls"
+        },
+        {
+          "name": "Engineering & Design",
+          "desc": "Advanced systems, communication networks, secure facilities, research environments"
+        },
+        {
+          "name": "Procurement & Contract Management",
+          "desc": "High-security procurement, classified vendor evaluation, compliance procurement"
+        },
+        {
+          "name": "Construction Services",
+          "desc": "Specialized facility construction, MEP, security systems, cleanrooms"
+        },
+        {
+          "name": "Testing & Inspection",
+          "desc": "Calibration, controlled-environment testing, regulatory compliance"
+        },
+        {
+          "name": "Digital & IT Transformation",
+          "desc": "Cybersecurity, digital command centers, control rooms, AI/ML systems"
+        },
+        {
+          "name": "Healthcare Technical Support",
+          "desc": "Secure medical systems for defense, R&D and critical facilities."
+        }
+      ],
+      "slug": "special-strategic-projects"
+    }
+  ],
+  "services": [
+    {
+      "title": "Project & Program Management",
+      "tagline": "From Vision to Reality: Managing Complexity with Confidence",
+      "desc": "Governance, project controls, risk management, PMO and owner's advisory services ensuring delivery certainty.",
+      "capabilities": [
+        "Project Governance & PMO Services",
+        "Planning, Scheduling & Cost Control",
+        "Risk & Change Management",
+        "Owner's Engineer & Technical Advisory"
+      ],
+      "slug": "project-program-management",
+      "short": "Governance, project controls, risk management, PMO and owner's advisory."
+    },
+    {
+      "title": "Engineering & Design",
+      "tagline": "Innovative Designs. Sustainable Solutions. Structural Integrity.",
+      "desc": "Concept, FEED, detailed engineering and digital engineering for multi-disciplinary projects.",
+      "capabilities": [
+        "Feasibility Studies & Concept Design",
+        "FEED & Detailed Engineering",
+        "BIM & Digital Twin Development",
+        "Multi-Disciplinary Design Integration"
+      ],
+      "slug": "engineering-design",
+      "short": "Concept, FEED, detailed engineering and digital engineering for multi-disciplinary projects."
+    },
+    {
+      "title": "Procurement & Contract Management",
+      "tagline": "Strategic Sourcing. Contract Certainty. Seamless Supply.",
+      "desc": "Strategic sourcing, contracting, vendor management and supply chain integration.",
+      "capabilities": [
+        "Strategic Sourcing & Tendering",
+        "Contract Management & Administration",
+        "Vendor Qualification & Management",
+        "Supply Chain Integration & Logistics"
+      ],
+      "slug": "procurement-contract-management",
+      "short": "Strategic sourcing, contracting, vendor management and supply chain integration."
+    },
+    {
+      "title": "Construction Services",
+      "tagline": "Building Reliability. Delivering Certainty.",
+      "desc": "Multi-discipline construction, modularization, HSE excellence and commissioning support.",
+      "capabilities": [
+        "Multi-Discipline Construction Management",
+        "Quality Assurance & Control",
+        "HSE Management & Zero-Harm Culture",
+        "Commissioning & Startup Support"
+      ],
+      "slug": "construction-services",
+      "short": "Multi-discipline construction, modularization, HSE excellence and commissioning support."
+    },
+    {
+      "title": "Testing & Inspection",
+      "tagline": "Precision. Reliability. Compliance.",
+      "desc": "Soil, materials and environmental testing with accredited labs and digital reporting.",
+      "capabilities": [
+        "Geotechnical & Soil Testing",
+        "Materials Testing & Analysis",
+        "Non-Destructive Testing (NDT)",
+        "Environmental Monitoring & Compliance"
+      ],
+      "slug": "testing-inspection",
+      "short": "Soil, materials and environmental testing with accredited labs and digital reporting."
+    },
+    {
+      "title": "Digital Transformation",
+      "tagline": "Secure. Scalable. Smart Solutions.",
+      "desc": "Cloud, data, analytics, ERP, IoT and cyber-secure digital platforms.",
+      "capabilities": [
+        "Cloud Infrastructure & Migration",
+        "Enterprise Applications (ERP, CMMS)",
+        "IoT, AI & Advanced Analytics",
+        "Cybersecurity & Digital Governance"
+      ],
+      "slug": "digital-transformation",
+      "short": "Cloud, data, analytics, ERP, IoT and cyber-secure digital platforms."
+    },
+    {
+      "title": "Medical Equipment Solutions",
+      "tagline": "Engineering Reliability for Continuous Care",
+      "desc": "Biomedical maintenance, calibration, CMMS and SLA-driven healthcare support.",
+      "capabilities": [
+        "Preventive & Corrective Maintenance",
+        "Equipment Calibration & Certification",
+        "CMMS Implementation & Support",
+        "24/7 Emergency Response Services"
+      ],
+      "slug": "medical-equipment-solutions",
+      "short": "Biomedical maintenance, calibration, CMMS and SLA-driven healthcare support."
+    }
+  ],
+  "details": {
+    "project-program-management": {
+      "metaTitle": "Project & Program Management",
+      "metaDesc": "Project and program management services from FALAH GLOBAL CO. — PMO setup, project controls, planning, and delivery management for capital projects in Saudi Arabia.",
+      "heading": "Project & Program Management",
+      "tagline": "From Vision to Reality: Managing Complexity with Confidence",
+      "intro": "In today's competitive industrial landscape, capital programs demand robust governance and precise execution. At FALAH GLOBAL CO., we specialize in comprehensive project and program management solutions that transform strategic vision into operational reality, navigating complexity while safeguarding value throughout the project lifecycle.",
+      "why": [
+        "Large-scale projects encounter a complex array of challenges—evolving scopes, multidisciplinary interfaces, stringent cost and schedule constraints, environmental and regulatory requirements, and multiple stakeholders. Without disciplined management frameworks, risks escalate rapidly. We believe success lies in the governance, insight, and proactive control embedded in our delivery approach from the outset."
+      ],
+      "frameworkIntro": "We deliver through a structured framework ensuring clarity, control, and measurable value:",
+      "framework": [
+        {
+          "title": "Program and Portfolio Governance",
+          "body": [
+            "Aligning strategic objectives with investment decisions and execution across multiple projects."
+          ]
+        },
+        {
+          "title": "Project Controls and Performance Management",
+          "body": [
+            "Establishing baselines, tracking progress, and forecasting outcomes with complete transparency."
+          ]
+        },
+        {
+          "title": "Risk and Opportunity Management",
+          "body": [
+            "Identifying and managing threats and opportunities related to time, cost, scope, and quality."
+          ]
+        },
+        {
+          "title": "Stakeholder and Interface Management",
+          "body": [
+            "Proactively identifying and managing threats while capitalizing on opportunities across all project dimensions."
+          ]
+        },
+        {
+          "title": "Planning and Scheduling",
+          "body": [
+            "Developing logic-driven schedules with clear critical paths and milestone tracking."
+          ]
+        },
+        {
+          "title": "Cost Management & Value Engineering",
+          "body": [
+            "Establishing realistic budgets while optimizing capital efficiency through early value engineering."
+          ]
+        },
+        {
+          "title": "Contract and Procurement Oversight",
+          "body": [
+            "Managing contracting strategy, vendor prequalification, and supply chain coordination."
+          ]
+        },
+        {
+          "title": "Quality, Safety, Environment, and Commissioning Readiness",
+          "body": [
+            "Embedding technical assurance and operational readiness from inception to handover."
+          ]
+        },
+        {
+          "title": "Digital and Information Management",
+          "body": [
+            "Leveraging Project Management Information Systems (PMIS), dashboards, and analytics for real-time decision-making."
+          ]
+        }
+      ],
+      "approach": [
+        {
+          "title": "Local Insight with Global Excellence",
+          "body": [
+            "Deep regional knowledge combined with international best practices."
+          ]
+        },
+        {
+          "title": "Tailored Delivery Models",
+          "body": [
+            "Serving as the Owner's Advisor, Project Management Consultant (PMC), or a hybrid partner integrated within EPC delivery chains."
+          ]
+        },
+        {
+          "title": "Early Engagement and Front-End Planning",
+          "body": [
+            "Supporting clients from feasibility and Front-End Engineering Design (FEED) stages to ensure clarity and delivery certainty."
+          ]
+        },
+        {
+          "title": "Integrated Program and Project Delivery",
+          "body": [
+            "Bridging strategy and execution through aligned governance, consistency, and accountability."
+          ]
+        }
+      ],
+      "whyUs": [
+        {
+          "title": "Proven Leadership Heritage",
+          "body": [
+            "Leadership team with over three decades of multinational experience delivering major EPC and PMC programs across diverse cultural environments."
+          ]
+        },
+        {
+          "title": "Value-Engineering Mindset",
+          "body": [
+            "Focused on optimizing outcomes and lifecycle performance beyond basic specifications."
+          ]
+        },
+        {
+          "title": "Global-Local Bridge",
+          "body": [
+            "Bilingual proficiency and established international partnerships ensuring cultural and commercial alignment across markets."
+          ]
+        },
+        {
+          "title": "Digital Transformation Leadership",
+          "body": [
+            "Advanced platforms providing predictive insights and proactive control."
+          ]
+        },
+        {
+          "title": "Sustainable Partnership Approach",
+          "body": [
+            "Commitment to local economic development through knowledge transfer and capability building."
+          ]
+        }
+      ],
+      "benefits": [
+        {
+          "title": "Delivery Certainty",
+          "body": "Transparent control over cost, schedule, and scope through proven methodologies"
+        },
+        {
+          "title": "Risk Reduction",
+          "body": "Proactive identification and mitigation of potential disruptions based on experience"
+        },
+        {
+          "title": "Enhanced Transparency",
+          "body": "Real-time data and dashboards for informed decision-making"
+        },
+        {
+          "title": "Optimized Commissioning & Handover",
+          "body": "Operational readiness integrated from day one"
+        },
+        {
+          "title": "Stakeholder Alignment",
+          "body": "Establish clear governance, communication, and accountability among all participants"
+        }
+      ],
+      "close": {
+        "title": "Ready to Transform Your Vision?",
+        "body": "Let FALAH GLOBAL CO. bring certainty and value to your next capital program. Whether you are planning new, revamp, expansion, managing a portfolio, or adopting digitally enabled delivery, our team is ready to deliver your vision with precision and confidence across any market."
+      },
+      "email": "projects@falah-global.com"
+    },
+    "engineering-design": {
+      "metaTitle": "Engineering & Design Services",
+      "metaDesc": "Multidisciplinary engineering and design services from FALAH GLOBAL CO. — concept, FEED, and detailed design for industrial, infrastructure, and energy projects in Saudi Arabia.",
+      "heading": "Engineering & Design Services",
+      "tagline": "Innovative Designs. Sustainable Solutions. Structural Integrity.",
+      "intro": "In today's complex industrial and infrastructure environment, design quality and engineering precision are critical to project success. At FALAH GLOBAL CO., our Engineering & Design Services transform strategic vision into practical, build-ready solutions—from feasibility studies to detailed engineering and handover readiness. We combine global best practices with regional insights, leveraging multidisciplinary expertise, advanced digital platforms, and sustainability-focused approaches to deliver assets that perform, endure, and evolve.",
+      "why": [
+        "The quality of engineering and design is the single greatest predictor of project success. This phase dictates up to 80% of your final investment in terms of cost, timeline, and long-term operational performance. By investing in rigorous, experienced design from the start, you secure schedule certainty, capital efficiency, and operational readiness.",
+        "Our global team applies its deep expertise to eliminate costly surprises, such as scope creep and rework, ensuring your asset is buildable, efficient, and ready for a smooth startup."
+      ],
+      "frameworkIntro": "Our services are designed to encompass the entire design lifecycle, ensuring that all engineering aspects are addressed at every stage.",
+      "framework": [
+        {
+          "title": "Concept and Front-End Engineering Design (FEED)",
+          "body": [
+            "Developing optimal concepts that balance technical, economic, and sustainability criteria by producing process flow diagrams (PFDs), layout studies, equipment lists, and preliminary cost estimates."
+          ]
+        },
+        {
+          "title": "Detailed Engineering",
+          "body": [
+            "Delivering comprehensive multi-disciplinary packages, including P&IDs, 3D models, structural and concrete design, mechanical, electrical, and instrumentation systems, HVAC, utilities, and specifications prepared for procurement and construction."
+          ]
+        },
+        {
+          "title": "Multidisciplinary Integration",
+          "body": [
+            "Coordinating civil/structural, mechanical, piping, and E&I disciplines to eliminate interface risks through constructability reviews, clash detection, and modularization planning."
+          ]
+        },
+        {
+          "title": "Technical Assurance and Design Verification",
+          "body": [
+            "Embedding quality, safety, and compliance through peer reviews, HAZOP/HAZID facilitation, simulation, and commissioning readiness."
+          ]
+        },
+        {
+          "title": "Digital Engineering",
+          "body": [
+            "We deploy a connected digital ecosystem of Building Information Modeling (BIM), 4D simulation, and digital twins to drive higher design accuracy, enable seamless multi-disciplinary collaboration, and provide full lifecycle traceability for all project data."
+          ]
+        },
+        {
+          "title": "Sustainability and Lifecycle-Aware Design",
+          "body": [
+            "Optimizing for maintainability, energy efficiency, carbon footprint reduction, and future scalability in alignment with environmental objectives."
+          ]
+        }
+      ],
+      "approach": [
+        {
+          "title": "Partner-First Mindset",
+          "body": [
+            "Engaging early as a trusted advisor to help shape solutions, not just execute scopes."
+          ]
+        },
+        {
+          "title": "Adaptive Engagement Models",
+          "body": [
+            "Providing stand-alone design services, EPC design packages, or hybrid management models tailored to client objectives."
+          ]
+        },
+        {
+          "title": "Time and Cost Certainty Focus",
+          "body": [
+            "Governed design processes establish critical parameters early to ensure predictable execution."
+          ]
+        },
+        {
+          "title": "Constructability and Operational Readiness Built In",
+          "body": [
+            "Designing with a built-and-operate mindset to ensure smooth construction, pre-commissioning, and start-up processes."
+          ]
+        },
+        {
+          "title": "Continuous Improvement & Digital Innovation",
+          "body": [
+            "Leveraging global benchmarks and analytics to minimize iterations, enhance change control, and enrich handover data."
+          ]
+        }
+      ],
+      "whyUs": [
+        {
+          "title": "Global Expertise, Local Execution",
+          "body": [
+            "Leadership team with 30+ years of multicultural experience delivers the best international practices, fully aligned with local vision programs through bilingual, in-region capability."
+          ]
+        },
+        {
+          "title": "Lifecycle Value Engineering",
+          "body": [
+            "Our culture goes beyond initial cost, focusing engineering solutions on optimizing total lifecycle performance, operability, and maintainability."
+          ]
+        },
+        {
+          "title": "Digital-First Delivery",
+          "body": [
+            "We leverage an advanced digital engineering platform with integrated data environments to drive accuracy, collaboration, and predictable outcomes."
+          ]
+        },
+        {
+          "title": "Inherently Sustainable & Safe",
+          "body": [
+            "A foundational commitment to environmental stewardship and safety is embedded in every design, ensuring resilient and responsible assets."
+          ]
+        }
+      ],
+      "benefits": [
+        {
+          "title": "Design Certainty",
+          "body": "Enhanced control over schedule, budget, and quality"
+        },
+        {
+          "title": "Improved constructability and reduced rework",
+          "body": "well-coordinated designs minimize site issues and change orders"
+        },
+        {
+          "title": "Seamless Handover Readiness",
+          "body": "complete, commissioning-ready documentation and models"
+        },
+        {
+          "title": "Enhanced Lifecycle Performance",
+          "body": "engineered for reliability, maintainability, and long-term efficiency"
+        },
+        {
+          "title": "Transparency and Alignment",
+          "body": "digital models and clear interfaces for stakeholders from day one"
+        }
+      ],
+      "close": {
+        "title": "Design the Infrastructure That Powers Tomorrow",
+        "body": "At FALAH GLOBAL CO., our Engineering and Design Services deliver clarity, precision, and future readiness to every project. Whether developing a greenfield or brownfield facility, expanding existing capacity, or modernizing assets to align with Vision 2030, we are prepared to design the infrastructure that powers tomorrow."
+      },
+      "email": "engineering@falah-global.com"
+    },
+    "procurement-contract-management": {
+      "metaTitle": "Procurement & Contract Management",
+      "metaDesc": "Procurement and contract management services from FALAH GLOBAL CO. — strategic sourcing, vendor management, contract administration, and supply chain solutions in Saudi Arabia.",
+      "heading": "Procurement & Contract Management",
+      "tagline": "Strategic Sourcing. Contract Certainty. Seamless Supply.",
+      "intro": "In today's fast-paced capital investment environment, supply chain performance and contract discipline drive as much value—and risk—as engineering or construction. At FALAH GLOBAL CO., we deliver procurement and contract management solutions that integrate strategic sourcing, disciplined contracting, and end-to-end supply chain execution, ensuring every project flows seamlessly from award to commissioning.",
+      "why": [
+        "Major projects in the oil and gas, petrochemical, power, and infrastructure sectors depend on complex supply chains that span multiple borders, jurisdictions, and time zones. Procurement is no longer merely a support function; it is the backbone of project success, influencing cost, schedule, quality, and risk management."
+      ],
+      "frameworkIntro": "Our services encompass every phase of the procurement and contract lifecycle.",
+      "framework": [
+        {
+          "title": "Strategic Sourcing and Contract Strategy",
+          "body": [
+            "Defining EPC/EPCM models, commercial structures, and vendor strategies that effectively balance risk, reward, and accountability."
+          ]
+        },
+        {
+          "title": "Vendor Pre-qualification and Competitive Tendering",
+          "body": [
+            "Conducting capability assessments, market benchmarking, and tender evaluations to ensure the selection of the best value."
+          ]
+        },
+        {
+          "title": "Procurement Execution and Supply Chain Coordination",
+          "body": [
+            "Managing purchase orders, fabrication, logistics, inspection, customs clearance, and site delivery in alignment with project milestones."
+          ]
+        },
+        {
+          "title": "Contract Administration and Performance Monitoring",
+          "body": [
+            "Administering contracts, monitoring deliverables, enforcing milestones, and managing contractor interfaces."
+          ]
+        },
+        {
+          "title": "Risk, Claims, and Dispute Management",
+          "body": [
+            "Identifying early risks, structuring change control and variation frameworks, and promoting initiative-taking dispute avoidance."
+          ]
+        },
+        {
+          "title": "Quality Assurance, Inspection, and Expediting",
+          "body": [
+            "Integrating QA/QC, FAT, material receipt verification, and non-conformance tracking into procurement governance."
+          ]
+        },
+        {
+          "title": "Digital Procurement and Contract Systems",
+          "body": [
+            "Utilizing Contract Lifecycle Management (CLM) platforms, analytics dashboards, and vendor KPIs to provide real-time visibility and predictive insights."
+          ]
+        }
+      ],
+      "approach": [
+        {
+          "title": "Aligned with Strategy, Embedded in Delivery",
+          "body": [
+            "From the initial stages, we align procurement strategy with project governance and execution frameworks."
+          ]
+        },
+        {
+          "title": "Integrated Supply Chain Stewardship",
+          "body": [
+            "Coordinating procurement, logistics, inspection, and contract management into a unified, disciplined workstream."
+          ]
+        },
+        {
+          "title": "Flexible Delivery Models",
+          "body": [
+            "Offering comprehensive procurement management, contract advisory support, or embedded vendor management teams tailored to client needs."
+          ]
+        },
+        {
+          "title": "Optimized for Operational Readiness",
+          "body": [
+            "Designing procurement strategies that align material readiness, logistics buffers, and commissioning schedules to ensure timely start-up."
+          ]
+        },
+        {
+          "title": "Digital Transparency and Predictive Analytics",
+          "body": [
+            "Providing dashboards, risk heatmaps, and vendor scorecards to enhance leadership visibility and support continuous improvement."
+          ]
+        }
+      ],
+      "whyUs": [
+        {
+          "title": "Global Expertise, Local Compliance",
+          "body": [
+            "Led by professionals with over three decades of multi-disciplinary, international experience, our bilingual teams ensure flawless execution aligned with regional content and localization goals."
+          ]
+        },
+        {
+          "title": "Strategic Value Engineering",
+          "body": [
+            "Our culture prioritizes total lifecycle value, optimizing the balance between cost, schedule, operability, and long-term maintainability."
+          ]
+        },
+        {
+          "title": "Digital Procurement Intelligence",
+          "body": [
+            "We employ a digital-first framework with integrated dashboards and predictive analytics for real-time supply chain visibility and proactive risk management."
+          ]
+        },
+        {
+          "title": "Partnership-Driven Execution",
+          "body": [
+            "We build long-term collaborations based on transparency and shared success, with structured frameworks for vendor performance and contract management."
+          ]
+        }
+      ],
+      "benefits": [
+        {
+          "title": "Procurement Certainty",
+          "body": "Secured lead-times, prequalified vendors, and resilient supply chains"
+        },
+        {
+          "title": "Commercial Confidence",
+          "body": "Disciplined contract structures, clarity of obligations, and reduced claims exposure"
+        },
+        {
+          "title": "Operational Readiness",
+          "body": "On-time equipment delivery aligned with construction and commissioning schedules"
+        },
+        {
+          "title": "Transparency & Control",
+          "body": "Comprehensive dashboards, reporting systems, and governance frameworks for executive confidence"
+        },
+        {
+          "title": "Cost & Risk Efficiency",
+          "body": "Streamlined sourcing, controlled performance monitoring, and minimal execution surprises"
+        }
+      ],
+      "close": {
+        "title": "Secure Your Project's Supply Chain",
+        "body": "Leverage our global procurement experience to secure your project's supply chain and implement best-in-class governance. Whether managing long-lead equipment or restructuring contract models, we are ready to deliver certainty, value, and transformation."
+      },
+      "email": "procurement@falah-global.com"
+    },
+    "construction-services": {
+      "metaTitle": "Construction Services",
+      "metaDesc": "Construction services from FALAH GLOBAL CO. — civil & structural works, mechanical and E&I installation, construction management, HSE compliance, and commissioning support in Saudi Arabia.",
+      "heading": "Construction Services",
+      "tagline": "Building Reliability. Delivering Certainty. Empowering Progress.",
+      "intro": "At FALAH GLOBAL CO., our Construction Services deliver more than physical erection; we deliver assets that integrate seamlessly into your value chain. By uniting multidisciplinary expertise with rigorous safety, quality, and schedule discipline, we transform your plans into operational reality—from ground-breaking to successful commissioning.",
+      "why": [
+        "Construction is the critical phase where design is translated into operational reality, and where timelines, multidisciplinary coordination, and safety converge to determine project success. Large-scale industrial, non-industrial and infrastructure projects demand flawless coordination across all disciplines, an uncompromising zero-harm safety culture, agile logistics management, and transparent progress monitoring with proactive cost and risk control."
+      ],
+      "frameworkIntro": "Our end-to-end construction services are built on a structured capability system that ensures control, compliance, and delivery excellence across the entire lifecycle:",
+      "framework": [
+        {
+          "title": "Site Mobilization & Early Works",
+          "body": [
+            "Establishing site readiness: temporary facilities, utilities, access, logistics, camps, and front-end site preparation to enable seamless mobilization."
+          ]
+        },
+        {
+          "title": "Civil & Structural Works",
+          "body": [
+            "Executing earthworks, foundations, structural steel erection, reinforced concrete, and infrastructure with precision and constructability assurance."
+          ]
+        },
+        {
+          "title": "Mechanical, Piping & Equipment Installation",
+          "body": [
+            "Managing installation, alignment, welding, testing, mechanical completion, and pre-commissioning, with strong interface and logistics coordination."
+          ]
+        },
+        {
+          "title": "Electrical, Instrumentation & Control Systems (E&I)",
+          "body": [
+            "Performing E&I installation, termination, loop-checks, and commissioning under stringent safety and quality plans."
+          ]
+        },
+        {
+          "title": "Modularization & Off-Site Fabrication Integration",
+          "body": [
+            "Adopting modular construction and preassembly strategies to enhance safety, speed, and cost efficiency."
+          ]
+        },
+        {
+          "title": "Construction Management & Project Controls",
+          "body": [
+            "Applying advanced controls for schedule, cost, quality, and HSE performance, supported by dashboards and real-time forecasting."
+          ]
+        },
+        {
+          "title": "Safety, Quality & HSE Compliance",
+          "body": [
+            "Embedding a zero-harm culture, QA/QC oversight, and environmental stewardship across all site operations."
+          ]
+        },
+        {
+          "title": "Start-Up Readiness & Commissioning Support",
+          "body": [
+            "Overseeing mechanical completion, punch-list closure, pre-startup verification, and handover to operations."
+          ]
+        }
+      ],
+      "approach": [
+        {
+          "title": "Early Engagement and Constructability Reviews",
+          "body": [
+            "Collaborating during design to identify challenges, optimize sequences, and enhance safety and efficiency."
+          ]
+        },
+        {
+          "title": "Zero-Harm Safety and HSE Leadership",
+          "body": [
+            "Establishing robust HSE frameworks with daily inspections, toolbox talks, incident reporting, and continuous improvement."
+          ]
+        },
+        {
+          "title": "Modular and Off-Site Fabrication Strategies",
+          "body": [
+            "Leveraging modularization to reduce on-site risks, accelerate schedules, and improve quality control."
+          ]
+        },
+        {
+          "title": "Digital Construction Management",
+          "body": [
+            "Using BIM coordination, progress tracking, quality management systems, and earned-value reporting for real-time visibility."
+          ]
+        },
+        {
+          "title": "Integrated Commissioning Readiness",
+          "body": [
+            "Aligning construction completion with pre-commissioning and startup activities to ensure seamless handover."
+          ]
+        }
+      ],
+      "whyUs": [
+        {
+          "title": "Proven Leadership in Industrial Construction",
+          "body": [
+            "Guided by professionals with experience delivering large-scale, multi-disciplinary projects across industrial, infrastructure, and energy sectors."
+          ]
+        },
+        {
+          "title": "Value-Engineering & Build-to-Operate Mindset",
+          "body": [
+            "We design and execute with lifecycle performance in mind, ensuring that assets are built for efficiency, reliability, and future expansion."
+          ]
+        },
+        {
+          "title": "Regional Integration & Local Content Compliance",
+          "body": [
+            "Fully aligned with Vision 2030 localization mandates, supported by strong regional networks and bilingual (Arabic/English) communication."
+          ]
+        },
+        {
+          "title": "Digital Construction Management Systems",
+          "body": [
+            "Leveraging dashboards, BIM-based progress tracking, quality analytics, and logistic optimization for real-time decision-making."
+          ]
+        },
+        {
+          "title": "Safety, Quality & Performance Excellence",
+          "body": [
+            "A zero-harm culture, rigorous QA/QC, modular construction strategies, and proven record of on-time, on-budget delivery."
+          ]
+        },
+        {
+          "title": "Collaborative Delivery Culture",
+          "body": [
+            "We engage early, work transparently, and maintain shared accountability to ensure seamless alignment between design, procurement, and field execution."
+          ]
+        }
+      ],
+      "benefits": [
+        {
+          "title": "Delivery Certainty",
+          "body": "Predictable schedule and cost performance through disciplined execution and continuous monitoring"
+        },
+        {
+          "title": "Reduced Operational Risk",
+          "body": "Construction activities aligned with commissioning and start-up readiness minimize handover issues and downtime"
+        },
+        {
+          "title": "Enhanced Transparency",
+          "body": "Dashboards, earned-value analytics, and progress reporting provide leadership with clear visibility and control"
+        },
+        {
+          "title": "Quality & Safety Assurance",
+          "body": "Comprehensive QA/QC and HSE systems ensure that safety and quality are built in — not inspected in"
+        },
+        {
+          "title": "Optimized Lifecycle Performance",
+          "body": "Assets constructed with build–operate–maintain principles for longer life, lower costs, and higher reliability"
+        }
+      ],
+      "close": {
+        "title": "Build the Future with Confidence",
+        "body": "Whether you are developing greenfield facilities, expanding capacity, or modernizing existing assets, FALAH GLOBAL CO. is your trusted construction partner. From site mobilization to commissioning handover, we deliver certainty, quality, and performance that stands the test of time."
+      },
+      "email": "construction@falah-global.com"
+    },
+    "testing-inspection": {
+      "metaTitle": "Testing & Inspection Services",
+      "metaDesc": "Testing and inspection services from FALAH GLOBAL CO. — quality assurance, NDT, vendor inspection, and compliance verification for industrial and infrastructure projects in Saudi Arabia.",
+      "heading": "Testing & Inspection Services",
+      "tagline": "Precision. Reliability. Compliance. Every test, every time.",
+      "intro": "Today's industrial, civil, and infrastructure programs demand more than just design and construction—they require independent validation that materials, workmanship, and environmental conditions meet specifications, regulatory standards, and long-term performance expectations. At FALAH GLOBAL CO., our Testing & Inspection Services provide the assurance, data, and confidence needed to de-risk execution, satisfy compliance obligations, and deliver assets ready for decades of reliable operation.",
+      "why": [
+        "From geotechnical site investigations and material testing to environmental monitoring and quality verification, we bring accredited laboratory capabilities, field expertise, and digital platforms to deliver accurate, timely, and actionable insights throughout the project lifecycle."
+      ],
+      "frameworkIntro": "We provide end-to-end testing and inspection services that cover every phase of your project:",
+      "framework": [
+        {
+          "title": "Soil and Geotechnical Testing",
+          "body": [
+            "Site preparation includes sampling plans, drilling, and auguring, field logging, and in-situ testing",
+            "Laboratory analyses include grain size distribution, Atterberg limits, compaction (Proctor/density), permeability, consolidation, and shear strength tests",
+            "Subgrade/Foundation Verification: Proof-rolling, in-field density testing, and pad certification",
+            "Environmental Soil Screening: Assessment of Heavy Metals, Hydrocarbons, and Contamination"
+          ]
+        },
+        {
+          "title": "Testing and Inspection Materials",
+          "body": [
+            "Concrete testing includes slump, air content, temperature, and compressive strength of cylinders",
+            "Field and laboratory testing of asphalt, aggregates, steel, and masonry in accordance with specifications",
+            "Weld, structural steel, and pipeline inspection: non-destructive testing (NDT), coating integrity assessment, and fabrication quality verification",
+            "Modular and off-site fabrication inspection: factory acceptance tests (FAT), pre-shipment verification, and documentation"
+          ]
+        },
+        {
+          "title": "Environmental Monitoring and Assurance",
+          "body": [
+            "Environmental site assessments (Phase I, II, and III) for contamination risk evaluation and remediation recommendations",
+            "Groundwater, surface water, and soil gas sampling and analysis; ambient environmental monitoring",
+            "Compliance audits, HSE assurance, regulatory deliverables, and stakeholder reporting",
+            "Digital dashboards and analytics for trend analysis, predictive alerts, and auditing"
+          ]
+        }
+      ],
+      "approach": [
+        {
+          "title": "Integrated from Day One",
+          "body": [
+            "Aligning testing protocols with project schedules from design to commissioning, ensuring no delays and comprehensive coverage."
+          ]
+        },
+        {
+          "title": "Accredited and Certified",
+          "body": [
+            "Operating accredited laboratories compliant with ISO/IEC 17025 and recognized by regional and international authorities."
+          ]
+        },
+        {
+          "title": "Digital-First Reporting",
+          "body": [
+            "Real-time data capture, cloud-based dashboards, and mobile access for instant visibility and proactive decision-making."
+          ]
+        },
+        {
+          "title": "Risk-Based Prioritization",
+          "body": [
+            "Focusing resources on critical path activities, high-risk materials, and compliance-sensitive areas to optimize value."
+          ]
+        },
+        {
+          "title": "Independent and Unbiased",
+          "body": [
+            "Maintaining complete independence from contractors to ensure integrity, objectivity, and stakeholder confidence."
+          ]
+        }
+      ],
+      "whyUs": [
+        {
+          "title": "Risk Mitigation & Cost Control",
+          "body": [
+            "Proactive identification of non-conformances and material defects early in the process, reducing rework, avoiding costly delays, and preventing future operational failures."
+          ]
+        },
+        {
+          "title": "Regulatory Confidence & Compliance Assurance",
+          "body": [
+            "Full adherence to local and international standards (ASTM, ISO, SFDA), with comprehensive documentation and audit-ready reporting to streamline approvals and protect against compliance liabilities."
+          ]
+        },
+        {
+          "title": "Project Certainty & Schedule Adherence",
+          "body": [
+            "Integrated testing aligned with your construction timeline to prevent bottlenecks. Real-time data and digital dashboards provide full visibility, enabling on-time handover and commissioning."
+          ]
+        },
+        {
+          "title": "Data-Driven Decision Making",
+          "body": [
+            "Access to accurate, real-time insights through our digital platforms, empowering your team to make informed decisions and take corrective action before issues escalate."
+          ]
+        },
+        {
+          "title": "Asset Longevity & Operational Readiness",
+          "body": [
+            "Verified materials and foundations ensure your asset is built to last, reducing lifecycle costs and supporting seamless transition to operations."
+          ]
+        },
+        {
+          "title": "Trusted Independence & Integrity",
+          "body": [
+            "Unbiased, accredited testing results you can rely on for critical decisions, contractor validation, and stakeholder communications."
+          ]
+        }
+      ],
+      "benefits": [
+        {
+          "title": "Early Detection of Issues",
+          "body": "Identify defects before they become costly rework or operational failures"
+        },
+        {
+          "title": "Regulatory Compliance",
+          "body": "Meet all local and international standards with audit-ready documentation"
+        },
+        {
+          "title": "Schedule Confidence",
+          "body": "Integrated testing prevents bottlenecks and delays"
+        },
+        {
+          "title": "Data Transparency",
+          "body": "Real-time dashboards and mobile access for instant visibility"
+        },
+        {
+          "title": "Quality Assurance",
+          "body": "Independent verification ensures materials and workmanship meet specifications"
+        },
+        {
+          "title": "Cost Optimization",
+          "body": "Reduce rework, claims, and lifecycle costs through proactive testing"
+        }
+      ],
+      "close": {
+        "title": "Build with Confidence. Test with Precision.",
+        "body": "Whether you are breaking ground on new infrastructure, expanding existing facilities, or ensuring compliance with evolving regulations, FALAH GLOBAL CO. delivers the testing and inspection services that protect your investment and ensure long-term performance."
+      },
+      "email": "testing@falah-global.com"
+    },
+    "digital-transformation": {
+      "metaTitle": "IT & Digital Transformation Services",
+      "metaDesc": "IT and digital transformation services from FALAH GLOBAL CO. — enterprise systems, automation, data, and digital solutions for organizations in Saudi Arabia.",
+      "heading": "IT & Digital Transformation Services",
+      "tagline": "Empowering Organizations Through Technology. Strategy to Execution. Innovation to Impact.",
+      "intro": "In an era defined by rapid technological evolution and digital disruption, organizations that embrace transformation position themselves for sustained competitive advantage, operational agility, and long-term growth. At FALAH GLOBAL CO., our IT & Digital Transformation services empower businesses to reimagine operations, unlock data-driven insights, enhance customer experiences, and build resilient, future-ready infrastructure.",
+      "why": [
+        "We partner with leadership teams to craft digital strategies aligned with business objectives, then execute end-to-end implementations—from cloud migration and enterprise application deployment to cybersecurity frameworks and organizational change management—ensuring that technology becomes a true enabler of strategic vision."
+      ],
+      "frameworkIntro": "We deliver comprehensive digital transformation services spanning strategy, technology, and people:",
+      "framework": [
+        {
+          "title": "Digital Strategy and Roadmaps",
+          "body": [
+            "Aligning business goals with technology initiatives, we develop actionable roadmaps that prioritize high-impact use cases and deliver measurable ROI."
+          ]
+        },
+        {
+          "title": "Cloud Infrastructure and Migration",
+          "body": [
+            "Planning, executing, and optimizing cloud-native or hybrid architectures on AWS, Azure, or GCP, ensuring scalability, resilience, and cost optimization."
+          ]
+        },
+        {
+          "title": "Data and Analytics",
+          "body": [
+            "Building data lakes, data warehouses, and analytics platforms that transform raw information into actionable business intelligence, predictive insights, and performance dashboards."
+          ]
+        },
+        {
+          "title": "Enterprise Applications",
+          "body": [
+            "Implementation and integration of ERP (SAP, Oracle), CRM, HCM, and other mission-critical systems to streamline operations, improve collaboration, and enhance efficiency."
+          ]
+        },
+        {
+          "title": "Digital Workplace",
+          "body": [
+            "Collaboration, communication, and productivity platforms (Microsoft 365, Google Workspace, unified communications) that empower distributed teams and support hybrid work models."
+          ]
+        },
+        {
+          "title": "Cybersecurity and Governance",
+          "body": [
+            "Risk assessments, security architecture design, compliance frameworks (ISO 27001, NCA-ECC), and incident response planning to protect critical assets and data."
+          ]
+        },
+        {
+          "title": "Change Management and Capability Building",
+          "body": [
+            "User adoption programs, training, organizational readiness assessments, and continuous improvement frameworks to ensure the human side of digital transformation is as strong as the technical side."
+          ]
+        },
+        {
+          "title": "Industrial IoT and Smart Operations",
+          "body": [
+            "Connected sensors, predictive maintenance, remote monitoring, and digital twins to optimize asset utilization, reduce downtime, and enhance operational decision-making."
+          ]
+        }
+      ],
+      "approach": [
+        {
+          "title": "Business-Led, Technology-Enabled",
+          "body": [
+            "Starting with business outcomes and strategic priorities, ensuring technology serves as an enabler, not an end in itself."
+          ]
+        },
+        {
+          "title": "Agile and Iterative Delivery",
+          "body": [
+            "Adopting agile methodologies to deliver incremental value, adapt to evolving requirements, and minimize risk."
+          ]
+        },
+        {
+          "title": "Cloud-First and Platform-Native",
+          "body": [
+            "Leveraging cloud services and SaaS platforms to accelerate deployment, reduce overhead, and future-proof infrastructure."
+          ]
+        },
+        {
+          "title": "Data-Driven and Analytics-Enabled",
+          "body": [
+            "Embedding analytics and AI/ML capabilities into operations to drive insights, automation, and continuous improvement."
+          ]
+        },
+        {
+          "title": "Security by Design",
+          "body": [
+            "Integrating cybersecurity and compliance from day one, ensuring resilience, regulatory adherence, and stakeholder confidence."
+          ]
+        }
+      ],
+      "whyUs": [
+        {
+          "title": "Operational Agility and Efficiency",
+          "body": [
+            "Streamlined processes, automated workflows, and real-time visibility enable faster decision-making and responsiveness to market dynamics."
+          ]
+        },
+        {
+          "title": "Informed, Data-Driven Decisions",
+          "body": [
+            "Advanced analytics and dashboards turn data into strategic advantage, enabling leadership to see beyond intuition and make evidence-backed choices."
+          ]
+        },
+        {
+          "title": "Business Continuity and Resilience",
+          "body": [
+            "Cloud-based infrastructure, robust cybersecurity, and disaster recovery planning ensure operations continue even in the face of disruptions."
+          ]
+        },
+        {
+          "title": "Accelerated ROI and Cost Optimization",
+          "body": [
+            "Rightsized cloud resources, automation of repetitive tasks, and optimized supply chains reduce waste and improve margins."
+          ]
+        },
+        {
+          "title": "Cultural Transformation and Innovation",
+          "body": [
+            "Embedding a digital mindset across the organization fosters innovation, collaboration, and continuous improvement, positioning the enterprise for sustained growth."
+          ]
+        },
+        {
+          "title": "Security and Compliance Excellence",
+          "body": [
+            "Comprehensive cybersecurity frameworks and compliance with international standards protect critical assets and maintain stakeholder trust."
+          ]
+        }
+      ],
+      "benefits": [
+        {
+          "title": "Strategic Alignment",
+          "body": "Digital initiatives directly tied to business objectives and measurable outcomes"
+        },
+        {
+          "title": "Accelerated Time-to-Value",
+          "body": "Agile delivery models and cloud platforms enable rapid deployment and early wins"
+        },
+        {
+          "title": "Operational Excellence",
+          "body": "Streamlined processes, automation, and real-time visibility improve efficiency and reduce costs"
+        },
+        {
+          "title": "Data-Driven Insights",
+          "body": "Advanced analytics platforms transform data into competitive advantage"
+        },
+        {
+          "title": "Enhanced Security",
+          "body": "Comprehensive cybersecurity frameworks protect critical assets and ensure compliance"
+        },
+        {
+          "title": "Future-Ready Infrastructure",
+          "body": "Cloud-native architectures and scalable platforms support long-term growth and innovation"
+        }
+      ],
+      "close": {
+        "title": "Transform Your Business with Technology",
+        "body": "Whether you are embarking on cloud migration, implementing enterprise applications, building data analytics capabilities, or strengthening cybersecurity posture, FALAH GLOBAL CO. is your trusted partner for digital transformation. We deliver strategy, execution, and sustained value."
+      },
+      "email": "digital@falah-global.com"
+    },
+    "medical-equipment-solutions": {
+      "metaTitle": "Medical Equipment & Healthcare Solutions",
+      "metaDesc": "Medical equipment and healthcare solutions from FALAH GLOBAL CO. — supply, installation, and lifecycle support of medical technology for healthcare facilities in Saudi Arabia.",
+      "heading": "Medical Equipment & Healthcare Solutions",
+      "tagline": "Precision Care. Compliance. Operational Excellence. Ensuring Healthcare Continuity.",
+      "intro": "In healthcare, equipment reliability is not just operational efficiency—it is patient safety, clinical outcomes, and regulatory compliance. At FALAH GLOBAL CO., our Medical Equipment & Healthcare Solutions deliver comprehensive maintenance, calibration, asset management, and technical support services that ensure your medical devices perform optimally, meet regulatory standards, and support uninterrupted patient care.",
+      "why": [
+        "From preventive maintenance programs and corrective repairs to software updates, calibration services, and spare parts management, we serve hospitals, clinics, diagnostic centers, and healthcare facilities with a commitment to uptime excellence, regulatory confidence, and lifecycle value."
+      ],
+      "frameworkIntro": "We provide end-to-end medical equipment services that ensure reliability, compliance, and operational readiness:",
+      "framework": [
+        {
+          "title": "Preventive Maintenance (PM)",
+          "body": [
+            "Scheduled inspections, calibrations, and servicing based on OEM protocols and regulatory requirements to prevent failures before they occur."
+          ]
+        },
+        {
+          "title": "Corrective Maintenance and Repair",
+          "body": [
+            "Rapid-response troubleshooting, diagnostics, and repair services to restore equipment functionality, minimize downtime, and maintain patient care continuity."
+          ]
+        },
+        {
+          "title": "Calibration and Performance Verification",
+          "body": [
+            "Precision calibration of diagnostic, therapeutic, and monitoring equipment to ensure accuracy, safety, and compliance with clinical and regulatory standards."
+          ]
+        },
+        {
+          "title": "Software and Digital Support",
+          "body": [
+            "Software updates, cybersecurity patching, PACS/EMR integration, and digital troubleshooting to maintain secure, interoperable, and up-to-date systems."
+          ]
+        },
+        {
+          "title": "Asset Management and Lifecycle Planning",
+          "body": [
+            "CMMS-based tracking, performance analytics, replacement planning, and capital budgeting support to optimize asset utilization and long-term investment."
+          ]
+        },
+        {
+          "title": "Spare Parts Supply Chain and Inventory Management",
+          "body": [
+            "Strategic inventory management, OEM-certified parts procurement, and logistics support to ensure rapid availability and reduce equipment downtime."
+          ]
+        }
+      ],
+      "approach": [
+        {
+          "title": "Preventive-First Philosophy",
+          "body": [
+            "Prioritizing scheduled maintenance and proactive monitoring to prevent failures rather than react to breakdowns."
+          ]
+        },
+        {
+          "title": "OEM-Certified Expertise",
+          "body": [
+            "Factory-trained technicians with OEM certifications and access to genuine parts, tools, and documentation."
+          ]
+        },
+        {
+          "title": "Digital CMMS Platform",
+          "body": [
+            "Cloud-based computerized maintenance management system (CMMS) for real-time tracking, work orders, KPIs, and audit trails."
+          ]
+        },
+        {
+          "title": "Regulatory Compliance Focus",
+          "body": [
+            "Ensuring all services meet SFDA, MOH, ISO 13485, and IEC 62353 requirements with comprehensive documentation."
+          ]
+        },
+        {
+          "title": "Multi-Vendor Capability",
+          "body": [
+            "Supporting diverse equipment portfolios from multiple manufacturers with a single point of accountability."
+          ]
+        }
+      ],
+      "whyUs": [
+        {
+          "title": "Uptime Excellence (>99%)",
+          "body": [
+            "Proactive maintenance and rapid response protocols ensure equipment availability when it matters most—during critical patient care."
+          ]
+        },
+        {
+          "title": "Regulatory Confidence",
+          "body": [
+            "Full compliance with SFDA, MOH, ISO 13485, and IEC 62353 standards, supported by audit-ready documentation and accredited calibration labs."
+          ]
+        },
+        {
+          "title": "Predictable Budget and Cost Control",
+          "body": [
+            "Fixed-fee or tiered service models provide financial clarity, eliminate surprise repair costs, and enable long-term capital planning."
+          ]
+        },
+        {
+          "title": "Digital Oversight and Transparency",
+          "body": [
+            "Real-time dashboards, KPI reporting, and mobile-enabled CMMS provide full visibility into equipment status, service history, and performance trends."
+          ]
+        },
+        {
+          "title": "Vendor Consolidation and Simplified Management",
+          "body": [
+            "Single point of accountability for multi-vendor equipment portfolios reduces administrative burden and improves coordination."
+          ]
+        },
+        {
+          "title": "Future-Ready Infrastructure",
+          "body": [
+            "Proactive lifecycle management, digital integration support, and strategic replacement planning ensure your medical equipment portfolio evolves with clinical and regulatory demands."
+          ]
+        }
+      ],
+      "benefits": [
+        {
+          "title": "Maximum Uptime",
+          "body": "Preventive maintenance and rapid response ensure equipment is always available for patient care"
+        },
+        {
+          "title": "Regulatory Compliance",
+          "body": "Meet all SFDA, MOH, and international standards with comprehensive documentation"
+        },
+        {
+          "title": "Cost Predictability",
+          "body": "Fixed-fee service models eliminate surprise repair costs and enable budget planning"
+        },
+        {
+          "title": "Data Transparency",
+          "body": "Real-time CMMS dashboards provide full visibility into equipment status and performance"
+        },
+        {
+          "title": "Vendor Simplification",
+          "body": "Single point of accountability for multi-vendor equipment reduces complexity"
+        },
+        {
+          "title": "Lifecycle Optimization",
+          "body": "Strategic asset management and replacement planning maximize long-term value"
+        }
+      ],
+      "close": {
+        "title": "Ensure Healthcare Continuity with Confidence",
+        "body": "Whether you are managing a large hospital equipment portfolio, establishing a new diagnostic center, or seeking to optimize maintenance operations, FALAH GLOBAL CO. delivers the expertise, technology, and commitment to ensure your medical equipment performs when it matters most."
+      },
+      "email": "healthcare@falah-global.com"
+    }
+  }
+}

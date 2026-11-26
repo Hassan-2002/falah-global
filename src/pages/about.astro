@@ -1,0 +1,442 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import PageHero from '../components/PageHero.astro';
+import Tabbed from '../components/Tabbed.astro';
+import { aboutLinks, chairmanPhoto, contact, meta, photo } from '../lib/site';
+
+const leaders = [
+  {
+    title: 'General Manager – Mushahid Hussain, PMP, PMI-RMP, AVS, ME',
+    body: 'A senior engineering and project management leader with 30+ years of multinational EPC, PMC, FEED, and value-engineering experience across the Middle East, Asia, and global markets.',
+  },
+  {
+    title: 'Director – Engineering & Technology',
+    body: "20–30 years' experience in multidisciplinary engineering, FEED, digital engineering, and industrial design.",
+  },
+  {
+    title: 'Director – Projects & Construction',
+    body: "25+ years' experience delivering major industrial, infrastructure, and energy projects with regional and international EPC contractors.",
+  },
+];
+
+const values = [
+  ['Integrity', 'We build trust through transparency, responsibility, and ethical conduct in all our endeavors.'],
+  ['Excellence', 'We utilize three decades of leadership and hands-on industry experience to deliver superior outcomes.'],
+  ['Safety & Quality', 'As a new entity with a seasoned team, we embed zero-harm culture and uncompromised quality from day one.'],
+  ['Innovation', 'We adopt the latest technologies and digital practices to remain agile, modern, and future-ready.'],
+  ['Collaboration', 'We strengthen partnerships by working closely with clients, contractors, and stakeholders with a shared purpose.'],
+];
+
+const pillars = [
+  ['Technical Excellence', 'We bring decades of specialized engineering expertise to every challenge, ensuring the highest standards of quality, safety, and precision across the entire project lifecycle.'],
+  ['Innovation Leadership', 'We champion digital transformation and sustainable engineering practices, leveraging innovative technologies to build smarter, more efficient, and resilient solutions for tomorrow.'],
+  ['Collaborative Partnership', 'We believe in building relationships, not just completing projects. Our approach is rooted in transparency, trust, and a shared commitment to achieving exceptional outcomes.'],
+  ['Local Value Creation', 'We are invested in the regions we serve. By developing local capabilities, fostering economic growth, and empowering communities, we ensure that progress creates a legacy of shared prosperity.'],
+];
+---
+
+<Base title={meta.about.title} description={meta.about.desc}>
+  <PageHero title="About Us" tagline="Engineering Excellence. Delivering Value. Empowering Transformation." image={75} alt="Glass commercial towers in a landscaped business district" />
+
+  <Tabbed label="About sections" links={aboutLinks}>
+  <section id="overview" data-tab-panel class="panel">
+    <div class="wrap split">
+      <h2 class="d3 split-sticky">Company Overview</h2>
+      <div>
+        <p class="d2 rv">Delivering Global Expertise with <span class="accent">Saudi Precision.</span></p>
+        <p class="lede overview-lede rv">
+          FALAH GLOBAL CO. is a premier multidisciplinary engineering, project management, and technology enterprise. We
+          deliver integrated, world-class solutions to a global clientele across the industrial, infrastructure,
+          healthcare, and digital sectors. Our core mission is to transform capital investments into high-performing,
+          productive assets by seamlessly combining global engineering excellence with deep regional expertise.
+        </p>
+        <div class="rows overview-rows">
+          <div class="row">
+            <h3>Legacy of Leadership and Proven Delivery</h3>
+            <p>
+              Built upon a foundation of more than three decades of collective leadership experience in multinational and
+              multicultural environments, we have a proven record of delivering complex projects from concept through to
+              commissioning and operations. Our team has successfully executed major programs across the Middle East,
+              Asia, and other international markets, ensuring global best practices are enhanced with vital local
+              insights.
+            </p>
+          </div>
+          <div class="row">
+            <h3>Comprehensive Project &amp; Sector Coverage</h3>
+            <p>
+              Our expertise spans the complete asset lifecycle and a diverse portfolio of key markets. We provide
+              specialized solutions across sectors including Energy &amp; Power, Water &amp; Environmental Systems,
+              Infrastructure, Industrial &amp; Manufacturing, Buildings &amp; Hospitality, Marine, Mining, Hydrogen &amp;
+              Renewables, Maintenance &amp; Asset Management, and Strategic Vision 2030 Projects.
+            </p>
+          </div>
+          <div class="row">
+            <h3>Our Commitment to Sustainable Value</h3>
+            <div class="prose">
+              <p>
+                We leverage advanced technologies, seasoned professionals, and an uncompromising commitment to safety and
+                quality to deliver resilient infrastructure, advanced industrial facilities, and innovative digital
+                systems. Our solutions are designed to address the evolving needs of modern industries and communities.
+              </p>
+              <p>
+                Every project we undertake reflects our unwavering dedication to creating lasting value, driving
+                transformative change, and enabling sustainable growth through collaborative partnerships and technical
+                excellence.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vision" data-tab-panel class="vm over-photo">
+    <div class="vm-panel drift">
+      <Image src={photo(70)} alt="" widths={[800, 1280]} sizes="(min-width: 960px) 50vw, 100vw" />
+      <div class="vm-copy">
+        <h2 class="d3">Vision</h2>
+        <p class="d2">Engineering a Future of Sustainable Excellence.</p>
+        <p>
+          To become a globally respected engineering, project management, and technology partner powered by seasoned
+          leadership, trusted delivery, and sustainable solutions that shape tomorrow’s industries and communities.
+        </p>
+      </div>
+    </div>
+    <div id="mission" class="vm-panel drift">
+      <Image src={photo(85)} alt="" widths={[800, 1280]} sizes="(min-width: 960px) 50vw, 100vw" />
+      <div class="vm-copy">
+        <h2 class="d3">Mission</h2>
+        <p class="d2">Executing Complex Projects with Integrity and Precision.</p>
+        <p>
+          To deliver world-class engineering, construction, digital, and project management services by leveraging more
+          than three decades of accumulated expertise, global best practices, and deep regional insight, while
+          continuously creating value for clients, partners, and communities.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gm-message" data-tab-panel class="panel">
+    <div class="wrap chair">
+      <figure class="chair-photo">
+        <Image src={photo(chairmanPhoto)} alt="Mushahid Hussain - Chairman" widths={[480, 864]} sizes="(min-width: 960px) 34vw, 100vw" />
+      </figure>
+      <div>
+        <h2 class="d3">Message from the Chairman</h2>
+        <p class="d2 chair-title rv">Leading with Experience, Driving with Purpose.</p>
+        <p class="lede chair-lede rv accent">Global Expertise. Local Insight. Lasting Impact.</p>
+        <div class="prose muted rv">
+          <p>
+            At FALAH GLOBAL CO., we build more than projects—we build trust, deliver excellence, and create lasting impact
+            through engineering innovation and strategic partnership.
+          </p>
+          <p>
+            Our organization draws upon three decades of rich multinational experience, bringing together professionals
+            who have led major capital projects across diverse sectors and geographies. This collective expertise forms
+            the basis of our capability to deliver world-class solutions tailored to local markets.
+          </p>
+          <p>
+            We view every partnership as an opportunity to build trust, deliver quality, and create long-term value. Our
+            talented team and collaborative approach ensure we achieve excellence in every endeavor—from initial design
+            through final execution and continuous improvement.
+          </p>
+          <p>
+            The diverse cultural and technical backgrounds of our leadership team enable us to navigate complex
+            international projects while maintaining deep understanding of regional requirements and opportunities.
+          </p>
+          <p>
+            We are committed to being your trusted partner for engineering excellence, combining global capabilities with
+            local understanding to deliver projects that stand the test of time.
+          </p>
+        </div>
+        <div class="sign rv">
+          <p class="d3">Mushahid Hussain</p>
+          <p class="muted">PMI-PMP® | PMI-RMP® | AVS | CSCMP | PROCORE | CFI | M. Eng. (Structural) | B.Sc. (Civil Eng.)</p>
+          <p>Chairman</p>
+          <p>FALAH GLOBAL CO.</p>
+          <a class="text-link" href={`mailto:${contact.chairman}`}>{contact.chairman}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="leadership" data-tab-panel class="panel">
+    <div class="wrap split">
+      <h2 class="d3 split-sticky">Leadership</h2>
+      <div>
+        <p class="d2 rv">Guiding Teams. <span class="accent">Inspiring Excellence.</span></p>
+        <div class="prose muted leader-copy rv">
+          <p>
+            Our leadership team provides strategic direction, world-class governance, and technical oversight across
+            projects and portfolios. With multidisciplinary experience and deep regional understanding, our leaders guide
+            delivery excellence and client-focused outcomes.
+          </p>
+          <p>
+            The leadership team brings decades of multinational EPC, PMC, FEED, and value-engineering experience, enabling
+            FALAH GLOBAL CO. to deliver complex programs and robust operational solutions across diverse markets.
+          </p>
+        </div>
+        <h2 class="d3 sub">Leadership Team</h2>
+        <div class="rows leader-rows">
+          {leaders.map((leader) => <div class="row"><h3>{leader.title}</h3><p>{leader.body}</p></div>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="values" data-tab-panel class="panel">
+    <div class="wrap split">
+      <div class="split-sticky">
+        <h2 class="d3">Our Core Values</h2>
+        <p class="d2 values-line">Built on Integrity. <span class="accent">Driven by Performance.</span></p>
+      </div>
+      <div class="rows">
+        {values.map(([name, body]) => <div class="row"><h3>{name}</h3><p>{body}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="safety-quality-compliance" data-tab-panel class="panel">
+    <div class="wrap comp-panel">
+      <h2 class="d3">Safety, Quality &amp; Compliance</h2>
+      <p class="d2 rv">Zero Compromise. Zero Harm.</p>
+      <div class="prose muted rv">
+        <p>
+          Although FALAH GLOBAL CO. is newly established, our leadership team has spent decades building assets under
+          strict international standards.
+        </p>
+        <p>
+          We operate with a zero-harm mindset, robust QA/QC procedures, and full compliance with ISO, ASTM, local
+          authority regulations, and global best practices. Safety, quality, and compliance are embedded into every
+          service model—from engineering to construction and digital delivery.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sustainability-esg" data-tab-panel class="panel">
+    <div class="wrap comp-panel">
+      <h2 class="d3">Sustainability &amp; ESG</h2>
+      <p class="d2 rv">Quality You Can Trust. Compliance You Can Count On.</p>
+      <div class="prose muted rv">
+        <p>
+          From inception, FALAH GLOBAL CO. is built upon a foundation of responsible engineering and sustainable
+          development. We integrate low-carbon design, resource efficiency, digital optimization, and environmental
+          stewardship to support the Kingdom’s Vision 2030 sustainability goals, ensuring that every solution contributes
+          to long-term national and global value.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="excellence" data-tab-panel class="panel">
+    <div class="wrap">
+      <h2 class="d3">Our Commitment to Excellence</h2>
+      <p class="d2 excellence-title rv">Delivering Beyond Expectations—<span class="accent">Every Time.</span></p>
+
+      <div class="exc-grid">
+        <div class="rv">
+          <h2 class="d3">Driving Progress Through Global Expertise and Local Partnership</h2>
+          <p class="muted">
+            FALAH GLOBAL CO. stands as a premier partner in engineering, project management, and technology, dedicated to
+            building a more sustainable and prosperous future. We deliver world-class, integrated solutions that transform
+            ambitious visions into productive, high-performing assets, creating lasting value for our clients, communities,
+            and the nations we serve.
+          </p>
+        </div>
+        <div class="rv">
+          <h2 class="d3">Global Excellence, Local Relevance</h2>
+          <p class="muted">
+            Our foundation is built upon more than three decades of collective leadership experience across multinational
+            and multicultural landscapes. This unique perspective allows us to fuse international best practices with deep
+            regional insight, ensuring every project we deliver is both globally excellent and locally resonant. We
+            navigate local regulations, understand cultural nuances, and partner with regional talent to ensure seamless
+            execution and enduring success.
+          </p>
+        </div>
+      </div>
+
+      <div class="split pillars">
+        <h2 class="d3 split-sticky">Our Pillars of Progress</h2>
+        <div class="rows">
+          {pillars.map(([name, body]) => <div class="row"><h3>{name}</h3><p>{body}</p></div>)}
+        </div>
+      </div>
+
+      <div class="exc-grid">
+        <div class="rv">
+          <h2 class="d3">Local Content &amp; Vision 2030 Alignment</h2>
+          <p class="lede local-line accent">Empowering Local Value for a Stronger Future.</p>
+          <p class="muted">
+            We support national development through talent localization, SME collaboration, technology transfer, and
+            contribution to the Kingdom’s Vision 2030 objectives. Our diverse expertise spans critical sectors essential
+            for national development, and we are proud to be a trusted partner in delivering strategic Vision 2030
+            projects.
+          </p>
+        </div>
+        <div class="rv">
+          <h2 class="d3">Comprehensive Sector Expertise</h2>
+          <div class="prose muted">
+            <p>
+              Our diverse expertise spans critical sectors essential for national development, including Energy &amp; Power,
+              Water &amp; Environmental Systems, Infrastructure, Industrial &amp; Manufacturing, Buildings &amp; Hospitality,
+              Marine, Mining, Hydrogen &amp; Renewables, and Maintenance &amp; Asset Management. We are proud to be a trusted
+              partner in delivering strategic Vision 2030 projects, actively contributing to the Kingdom’s transformative
+              journey.
+            </p>
+            <p>
+              At FALAH GLOBAL CO., we are more than engineers and project managers; we are catalysts for progress. We
+              strive to be your trusted partner in building a legacy of excellence, delivering projects that stand the test
+              of time and fuel sustainable growth for generations to come.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </Tabbed>
+
+  <Cta
+    title="Ready to Start Your Next Project?"
+    body="Partner with FALAH GLOBAL CO.… Let's build something exceptional together"
+    primary={{ label: 'Contact Us', href: '/contact' }}
+    secondary={{ label: 'Explore More', href: '/sectors' }}
+    image={78}
+  />
+</Base>
+
+<style>
+  .overview-lede {
+    margin-top: 28px;
+    max-width: 62ch;
+  }
+  .overview-rows {
+    margin-top: clamp(40px, 5vw, 72px);
+  }
+  .vm {
+    display: grid;
+    gap: 12px;
+    padding: 12px;
+    color: #fff;
+  }
+  .vm-panel {
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(380px, 54svh, 500px);
+    scroll-margin-top: 16px;
+  }
+  .vm-panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgb(6 21 15 / 0.92) 8%, rgb(6 21 15 / 0.58) 62%, rgb(6 21 15 / 0.42) 100%);
+  }
+  .vm-copy {
+    position: relative;
+    z-index: 1;
+    padding: clamp(24px, 3vw, 40px);
+  }
+  .vm-copy .d2 {
+    margin-block: 18px 22px;
+    color: var(--glow);
+    font-size: clamp(1.5rem, 2.1vw, 2rem);
+  }
+  .vm-copy p:last-child {
+    max-width: 56ch;
+    text-wrap: pretty;
+  }
+  .comp-panel p {
+    max-width: 62ch;
+  }
+  .comp-panel .d2 {
+    margin-block: 18px 24px;
+  }
+  @media (min-width: 960px) {
+    .vm {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .chair {
+    display: grid;
+    gap: 40px var(--gutter);
+  }
+  .chair-photo {
+    max-width: 480px;
+  }
+  .chair-photo :global(img) {
+    width: 100%;
+    border-radius: var(--radius);
+  }
+  .chair-title {
+    margin-block: 18px 22px;
+  }
+  .chair-lede {
+    margin-bottom: 24px;
+  }
+  .sign {
+    margin-top: 36px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .sign .muted {
+    margin-block: 6px 12px;
+    font-size: 16.5px;
+  }
+  .sign a {
+    display: inline-block;
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 960px) {
+    .chair {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+    .chair-photo {
+      position: sticky;
+      top: calc(var(--header) + 96px);
+      align-self: start;
+      max-width: none;
+    }
+  }
+  .leader-copy {
+    margin-top: 28px;
+  }
+  .sub {
+    margin-top: clamp(40px, 5vw, 72px);
+  }
+  .leader-rows {
+    margin-top: 20px;
+  }
+  .values-line {
+    margin-top: 18px;
+  }
+  .excellence-title {
+    margin-top: 18px;
+    max-width: 24ch;
+  }
+  .exc-grid {
+    display: grid;
+    gap: 40px var(--gutter);
+    margin-top: clamp(48px, 6vw, 88px);
+  }
+  .exc-grid .d3 {
+    margin-bottom: 16px;
+  }
+  .exc-grid p {
+    max-width: 62ch;
+  }
+  .local-line {
+    margin-bottom: 16px;
+  }
+  @media (min-width: 900px) {
+    .exc-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .pillars {
+    margin-top: clamp(64px, 8vw, 112px);
+  }
+</style>

@@ -1,0 +1,118 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo-white.png';
+import { aboutLinks, contact, sectorLinks, serviceLinks } from '../lib/site';
+
+const columns = [
+  { title: 'About Us', href: '/about', links: aboutLinks.slice(1) },
+  { title: 'Sectors', href: '/sectors', links: sectorLinks },
+  { title: 'Services', href: '/services', links: serviceLinks },
+];
+---
+
+<footer class="footer on-deep">
+  <div class="wrap">
+    <div class="grid">
+      <div class="reach">
+        <a href="/" aria-label="FALAH Global Co. home"><Image src={logo} alt="" height={40} widths={[100, 200]} sizes="100px" /></a>
+        <h4><a href="/contact">Contact</a></h4>
+        <address>
+          {contact.addressLines.map((line) => <span>{line}</span>)}
+          <span>{contact.shortAddress}</span>
+        </address>
+        <p>
+          {contact.emails.map((email) => <a href={`mailto:${email}`}>{email}</a>)}
+          <a href={contact.phoneHref}>{contact.phone}</a>
+        </p>
+      </div>
+      {
+        columns.map((column) => (
+          <div>
+            <h4><a href={column.href}>{column.title}</a></h4>
+            <ul>
+              {column.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+            </ul>
+          </div>
+        ))
+      }
+      <div>
+        <h4><a href="/careers">Careers</a></h4>
+        <ul>
+          <li><a href="/careers">Join Our Team</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2025 FALAH GLOBAL CO. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: clamp(48px, 6vw, 80px) 28px;
+    font-size: 16px;
+  }
+  .grid {
+    display: grid;
+    gap: 44px 32px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .reach {
+    grid-column: 1 / -1;
+  }
+  .reach :global(img) {
+    width: auto;
+    height: 40px;
+    margin-bottom: 24px;
+  }
+  h4 {
+    margin-bottom: 12px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  address {
+    font-style: normal;
+  }
+  address span,
+  .reach p a {
+    display: block;
+    color: var(--on-deep-2);
+  }
+  .reach p {
+    margin-top: 14px;
+  }
+  li + li {
+    margin-top: 8px;
+  }
+  li a,
+  .reach p a {
+    color: var(--on-deep-2);
+    overflow-wrap: anywhere;
+    transition: color 160ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    li a:hover,
+    .reach p a:hover {
+      color: var(--glow);
+    }
+  }
+  .legal {
+    margin-top: clamp(48px, 6vw, 80px);
+    padding-top: 24px;
+    border-top: 1px solid var(--deep-line);
+    color: var(--on-deep-2);
+    font-size: 14.5px;
+  }
+  @media (min-width: 760px) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (min-width: 1180px) {
+    .grid {
+      grid-template-columns: 1.7fr 1.15fr 1.15fr 1.25fr 0.7fr;
+    }
+    .reach {
+      grid-column: auto;
+    }
+  }
+</style>

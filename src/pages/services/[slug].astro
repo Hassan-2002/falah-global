@@ -1,0 +1,289 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import PageHero from '../../components/PageHero.astro';
+import Tabbed from '../../components/Tabbed.astro';
+import { details, servicePhoto, services } from '../../lib/site';
+
+export function getStaticPaths() {
+  return services.map((service, index) => ({
+    params: { slug: service.slug },
+    props: { next: services[(index + 1) % services.length] },
+  }));
+}
+
+const { slug } = Astro.params as { slug: keyof typeof details };
+const { next } = Astro.props;
+const d = details[slug];
+const image = servicePhoto[slug];
+
+const links = [
+  { label: 'Our Capability Framework', href: '#capability-framework' },
+  { label: 'Our Approach', href: '#approach' },
+  { label: 'Why Choose Us', href: '#why-choose-us' },
+  { label: 'Key Benefits', href: '#key-benefits' },
+];
+---
+
+<Base title={d.metaTitle} description={d.metaDesc}>
+  <PageHero title={d.heading} tagline={d.tagline} image={image.n} alt={image.alt} />
+
+  <section class="wrap opening">
+    <div>
+      <h2 class="d3">Introduction</h2>
+      <p class="muted">{d.intro}</p>
+    </div>
+    <div>
+      <h2 class="d3">Why It Matters</h2>
+      <div class="prose muted">
+        {d.why.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <Tabbed label="Service details" links={links}>
+    <section id="capability-framework" data-tab-panel class="panel">
+      <div class="wrap">
+        <h2 class="d2">Our Capability Framework</h2>
+        <p class="muted panel-intro">{d.frameworkIntro}</p>
+        <div class="grid">
+          {
+            d.framework.map((item) => (
+              <div class="card">
+                <h3>{item.title}</h3>
+                {item.body.length === 1 ? (
+                  <p>{item.body[0]}</p>
+                ) : (
+                  <ul class="bullets">
+                    {item.body.map((line) => <li>{line}</li>)}
+                  </ul>
+                )}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="approach" data-tab-panel class="panel">
+      <div class="wrap">
+        <h2 class="d2">Our Approach</h2>
+        <ol class="steps">
+          {
+            d.approach.map((step, index) => (
+              <li>
+                <span class="n">{index + 1}</span>
+                <h3>{step.title}</h3>
+                <p>{step.body[0]}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section id="why-choose-us" data-tab-panel class="panel">
+      <div class="wrap">
+        <h2 class="d2">Why Choose Us</h2>
+        <div class="grid plain">
+          {
+            d.whyUs.map((item) => (
+              <div class="card">
+                <h3>{item.title}</h3>
+                <p>{item.body[0]}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="key-benefits" data-tab-panel class="panel">
+      <div class="wrap">
+        <h2 class="d2">Key Benefits</h2>
+        <ul class="benefits">
+          {
+            d.benefits.map((benefit) => (
+              <li>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m4.5 12.5 5 5 10-11" />
+                </svg>
+                <p><strong>{benefit.title}</strong> — {benefit.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+  </Tabbed>
+
+  <Cta
+    title={d.close.title}
+    body={d.close.body}
+    primary={{ label: 'Contact Us', href: '/contact' }}
+    secondary={d.email ? { label: 'Email Us', href: `mailto:${d.email}` } : undefined}
+    image={servicePhoto[next.slug].n}
+  />
+
+  <a class="next on-deep" href={`/services/${next.slug}`}>
+    <span class="wrap next-inner">
+      <span class="d3">{next.title}</span>
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7" /></svg>
+    </span>
+  </a>
+</Base>
+
+<style>
+  .opening {
+    display: grid;
+    gap: 28px var(--gutter);
+    padding-block: clamp(36px, 4.4vw, 60px);
+  }
+  .opening .d3 {
+    margin-bottom: 10px;
+  }
+  .opening p {
+    text-wrap: pretty;
+  }
+  .panel-intro {
+    max-width: 62ch;
+    margin-top: 8px;
+  }
+  .grid {
+    display: grid;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .card {
+    padding: clamp(18px, 1.8vw, 24px);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .card h3 {
+    font-family: var(--display);
+    font-size: 1.25rem;
+    font-weight: 580;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .card p,
+  .card ul {
+    margin-top: 8px;
+    color: var(--ink-2);
+    font-size: 16px;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .steps {
+    display: grid;
+    gap: 24px var(--gutter);
+    margin-top: 24px;
+  }
+  .steps li {
+    padding-top: 14px;
+    border-top: 2px solid var(--green);
+  }
+  .n {
+    display: block;
+    color: var(--green);
+    font-family: var(--display);
+    font-size: 1.875rem;
+    font-weight: 560;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .steps h3 {
+    margin-block: 10px 6px;
+    font-family: var(--display);
+    font-size: 1.25rem;
+    font-weight: 580;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .steps p {
+    color: var(--ink-2);
+    font-size: 16px;
+    text-wrap: pretty;
+  }
+  .benefits {
+    max-width: 880px;
+    margin-top: 20px;
+  }
+  .benefits li {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 14px;
+    padding-block: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .benefits li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .benefits svg {
+    margin-top: 2px;
+    color: var(--green);
+  }
+  .benefits p {
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .benefits strong {
+    color: var(--ink);
+    font-weight: 620;
+  }
+  @media (min-width: 720px) {
+    .grid,
+    .steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .opening {
+      grid-template-columns: 1fr 1fr;
+    }
+    .card:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 1140px) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .card:last-child:nth-child(odd) {
+      grid-column: auto;
+    }
+    .card:last-child:nth-child(3n + 1) {
+      grid-column: 1 / -1;
+    }
+    .card:last-child:nth-child(3n + 2) {
+      grid-column: span 2;
+    }
+  }
+  @media (min-width: 1200px) {
+    .steps {
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-template-columns: none;
+    }
+  }
+  .next {
+    display: block;
+    padding-block: clamp(24px, 3vw, 36px);
+  }
+  .next-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .next .arrow {
+    width: 28px;
+    height: 28px;
+    color: var(--glow);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .next:hover .arrow {
+      transform: translateX(8px);
+    }
+  }
+</style>
